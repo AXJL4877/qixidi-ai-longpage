@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>栖息地 AI 超恒 · 长图审阅</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#d9d5cf;font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;color:#2B2119}
+main{width:min(100vw,540px);margin:0 auto;background:#ECE9E4;box-shadow:0 0 60px rgba(43,33,25,.18);container-type:inline-size}
+section{position:relative}
+section>img,section>video{width:100%;display:block}
+/* 1 设计像素 = 100cqw/1080 */
+.seasons{--k:calc(100cqw/1080);padding:calc(10*var(--k)) calc(80*var(--k)) calc(140*var(--k));position:relative;overflow:hidden}
+.bars{display:flex;gap:calc(10*var(--k));margin-bottom:calc(28*var(--k))}
+.bars i{flex:1;height:2px;background:rgba(43,33,25,.14);position:relative;overflow:hidden;cursor:pointer}
+.bars u{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#5B6BFF,#9A57E8,#FF6A4A,#FFC56A)}
+.bars i.done u{transform:scaleX(1)}
+.bars i.run u{animation:fill var(--dur,5s) linear forwards}
+.seasons.paused .bars i.run u{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+.strips{display:flex;gap:calc(8*var(--k));height:calc(780*var(--k));touch-action:pan-y}
+.strip{all:unset;position:relative;flex:1 1 0;overflow:hidden;cursor:pointer;transition:flex-grow .9s cubic-bezier(.7,0,.2,1)}
+.strip.on{flex-grow:3}
+.pan{position:absolute;top:0;height:100%;width:calc(780*var(--k)*1080/469);left:calc(50% - var(--c)*780*var(--k)*1080/469);
+  background:url(img/seasons.jpg) center/100% 100% no-repeat;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .9s;transform:scale(1.08);filter:saturate(.55) brightness(.92)}
+.strip.on .pan{transform:scale(1);filter:none}
+.strip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.28),transparent 40%);pointer-events:none}
+.v{position:absolute;left:50%;top:calc(36*var(--k));transform:translateX(-50%);color:#fff;font-size:calc(30*var(--k));font-weight:300;z-index:2;transition:opacity .5s}
+.strip.on .v{opacity:0}
+.lab{position:absolute;left:calc(30*var(--k));top:calc(30*var(--k));z-index:2;color:#fff;display:flex;flex-direction:column;gap:calc(6*var(--k));opacity:0;transform:translateY(8px);transition:opacity .6s .35s,transform .6s .35s}
+.strip.on .lab{opacity:1;transform:none}
+.lab em{font-style:normal;font-size:calc(15*var(--k));letter-spacing:.3em;opacity:.85}
+.lab b{font-size:calc(64*var(--k));font-weight:300;line-height:1}
+.cards{position:relative;margin-top:calc(46*var(--k));min-height:calc(330*var(--k))}
+.card{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateX(calc(60*var(--k)));transition:opacity .5s,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.card.left{transform:translateX(calc(-60*var(--k)))}
+.card.on{opacity:1;transform:none;transition-delay:.18s;pointer-events:auto}
+.eb{font-size:calc(18*var(--k));letter-spacing:.35em;color:rgba(43,33,25,.5)}
+.card h3{display:flex;align-items:baseline;gap:calc(22*var(--k));margin:calc(18*var(--k)) 0 calc(20*var(--k));font-weight:300}
+.card h3 b{font-size:calc(64*var(--k));font-weight:500;line-height:1}
+.card h3 span{font-size:calc(34*var(--k));font-weight:300}
+.tx{font-size:calc(25*var(--k));line-height:1.8;color:#5E5148}
+.hint{font-size:calc(19*var(--k));letter-spacing:.2em;color:rgba(43,33,25,.45);margin-top:calc(10*var(--k))}
+nav{position:fixed;left:24px;top:24px;bottom:24px;width:190px;overflow:auto;font-size:12px;line-height:1;display:flex;flex-direction:column;gap:2px}
+nav h1{font-size:13px;font-weight:600;margin-bottom:12px;line-height:1.5}
+nav a{color:#5E5148;text-decoration:none;padding:7px 10px;border-radius:6px}
+nav a.on{background:rgba(255,255,255,.6);color:#2B2119}
+@media (max-width:1000px){nav{display:none}body{background:#ECE9E4}main{box-shadow:none}}
+</style></head><body>
+<nav><h1>栖息地 AI 超恒<br>简约版长图 · 审阅</h1><a href="#s01">01 开头</a><a href="#s02">02 不适的原因</a><a href="#s03">03 PART01 五恒</a><a href="#s04">04 一天的变化</a><a href="#s05">05 PART02 AI超恒</a><a href="#s06">06 AI综合分析</a><a href="#s07">07 风和水的原理</a><a href="#s08">08 山洞原理用在家里</a><a href="#s09">09 PART03 引言</a><a href="#s10">10 体验01 恒温</a><a href="#s11">11 体验02 恒湿</a><a href="#s12">12 体验03 恒氧</a><a href="#s13">13 体验04 恒洁</a><a href="#s14">14 体验05 恒静</a><a href="#s15">15 体验06 能耗</a><a href="#s16">16 PART04</a><a href="#s17">17 PART05</a><a href="#s18">18 结尾</a></nav>
+<main><section id="s01" data-n="01 开头"><img src="img/s01.jpg" alt="01 开头" loading="eager"></section><section id="s02" data-n="02 不适的原因"><img src="img/s02.jpg" alt="02 不适的原因" loading="eager"></section><section id="s03" data-n="03 PART01 五恒"><img src="img/s03.jpg" alt="03 PART01 五恒" loading="lazy"></section><section id="s04" data-n="04 一天的变化"><img src="img/s04.jpg" alt="04 一天的变化" loading="lazy"></section><section id="s05" data-n="05 PART02 AI超恒"><img src="img/s05.jpg" alt="05 PART02 AI超恒" loading="lazy"></section><section id="s06" data-n="06 AI综合分析"><img src="img/s06.jpg" alt="06 AI综合分析" loading="lazy"></section><section id="s07" data-n="07 风和水的原理"><video src="img/heat.mp4" poster="img/s07.jpg" autoplay loop muted playsinline webkit-playsinline preload="auto"></video></section><section id="s08" data-n="08 山洞原理用在家里"><img src="img/s08.jpg" alt="08 山洞原理用在家里" loading="lazy"></section><section id="s09" data-n="09 PART03 引言"><img src="img/s09.jpg" alt="09 PART03 引言" loading="lazy"></section><section id="s10" data-n="10 体验01 恒温"><img src="img/s10.jpg" alt="10 体验01 恒温" loading="lazy"></section><section id="s11" data-n="11 体验02 恒湿"><img src="img/s11.jpg" alt="11 体验02 恒湿" loading="lazy"></section><section id="s12" data-n="12 体验03 恒氧"><img src="img/s12.jpg" alt="12 体验03 恒氧" loading="lazy"></section><section id="s13" data-n="13 体验04 恒洁"><img src="img/s13.jpg" alt="13 体验04 恒洁" loading="lazy"></section><section id="s14" data-n="14 体验05 恒静"><img src="img/s14.jpg" alt="14 体验05 恒静" loading="lazy"></section><section id="s15" data-n="15 体验06 能耗"><img src="img/s15.jpg" alt="15 体验06 能耗">
+<div class="seasons" id="seasons">
+  <div class="bars"><i data-i="0"><u></u></i><i data-i="1"><u></u></i><i data-i="2"><u></u></i><i data-i="3"><u></u></i></div>
+  <div class="strips"><button class="strip on" data-i="0" aria-label="春"><div class="pan" style="--c:0.125"></div><span class="v">春</span><span class="lab"><em>SPRING</em><b>春</b></span></button><button class="strip" data-i="1" aria-label="夏"><div class="pan" style="--c:0.375"></div><span class="v">夏</span><span class="lab"><em>SUMMER</em><b>夏</b></span></button><button class="strip" data-i="2" aria-label="秋"><div class="pan" style="--c:0.625"></div><span class="v">秋</span><span class="lab"><em>AUTUMN</em><b>秋</b></span></button><button class="strip" data-i="3" aria-label="冬"><div class="pan" style="--c:0.875"></div><span class="v">冬</span><span class="lab"><em>WINTER</em><b>冬</b></span></button></div>
+  <div class="cards"><article class="card on" data-i="0"><p class="eb">01 · SPRING</p><h3><b>春</b><span>节能通风 · 节能调湿</span></h3><p class="tx">小七监测到室外温度适宜，则自动开启节能通风或节能调湿模式，能用自然能量就不额外耗能。</p></article><article class="card" data-i="1"><p class="eb">02 · SUMMER</p><h3><b>夏</b><span>风为主 · 水为辅</span></h3><p class="tx">需要快速降温，小七则将环境系统智能调节为风为主水为辅的运行模式，并通过智能算法找到确保舒适与能效的最佳风温、水温搭配，避免过度降水温、风温带来的能效浪费。</p></article><article class="card" data-i="2"><p class="eb">03 · AUTUMN</p><h3><b>秋</b><span>以风制热</span></h3><p class="tx">室外温度频繁变化，小七环境系统智能调节为通过风制热，避免地暖不断启停造成额外能耗。</p></article><article class="card" data-i="3"><p class="eb">04 · WINTER</p><h3><b>冬</b><span>水为主 · 风为辅</span></h3><p class="tx">水温制热确保温度舒适稳定，小七将环境系统智能调节为水为主风为辅的运行模式，通过智能算法找到确保舒适与能效的最佳水温、风温搭配，避免过度降水温、风温带来的能效浪费。</p></article></div>
+  <p class="hint">左右滑动 · 或轻点画面切换季节</p>
+</div></section><section id="s16" data-n="16 PART04"><img src="img/s16.jpg" alt="16 PART04" loading="lazy"></section><section id="s17" data-n="17 PART05"><img src="img/s17.jpg" alt="17 PART05" loading="lazy"></section><section id="s18" data-n="18 结尾"><img src="img/s18.jpg" alt="18 结尾" loading="lazy"></section></main>
+<script>
+(()=>{const root=document.getElementById('seasons'); if(!root) return;
+ const strips=[...root.querySelectorAll('.strip')], cards=[...root.querySelectorAll('.card')], bars=[...root.querySelectorAll('.bars i')];
+ const DUR=5000; let cur=0, timer=null, visible=false;
+ function go(i,manual){ i=(i+4)%4; const prev=cur; cur=i;
+   strips.forEach((s,k)=>s.classList.toggle('on',k===i));
+   cards.forEach((c,k)=>{ c.classList.toggle('on',k===i); c.classList.toggle('left',k!==i&&(k<i)); });
+   bars.forEach((b,k)=>{ b.classList.remove('run'); b.classList.toggle('done',k<i); void b.offsetWidth; });
+   bars[i].classList.add('run'); schedule(); }
+ function schedule(){ clearTimeout(timer); if(visible) timer=setTimeout(()=>go(cur+1),DUR); }
+ root.style.setProperty('--dur',DUR/1000+'s');
+ strips.forEach(s=>s.addEventListener('click',()=>go(+s.dataset.i,true)));
+ bars.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i,true)));
+ let sx=0,sy=0; root.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+ root.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)) go(cur+(dx<0?1:-1),true);},{passive:true});
+ new IntersectionObserver(es=>es.forEach(e=>{ visible=e.isIntersecting; root.classList.toggle('paused',!visible); if(visible){ go(cur); } else clearTimeout(timer); }),{threshold:.35}).observe(root);
+ go(0);
+})();
+(()=>{const links=[...document.querySelectorAll('nav a')];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); }),{rootMargin:'-45% 0px -50% 0px'});
+ document.querySelectorAll('section').forEach(s=>io.observe(s));
+ const v=document.querySelector('video'); if(v){ const p=()=>v.play().catch(()=>{}); document.addEventListener('touchstart',p,{once:true}); p(); }
+})();
+</script>
+</body></html>
