@@ -10,37 +10,39 @@ main{width:min(100vw,540px);margin:0 auto;background:#ECE9E4;box-shadow:0 0 60px
 section{position:relative}
 section>img,section>video{width:100%;display:block}
 /* 1 设计像素 = 100cqw/1080 */
-.seasons{--k:calc(100cqw/1080);padding:calc(10*var(--k)) calc(80*var(--k)) calc(140*var(--k));position:relative;overflow:hidden}
-.bars{display:flex;gap:calc(10*var(--k));margin-bottom:calc(28*var(--k))}
-.bars i{flex:1;height:2px;background:rgba(43,33,25,.14);position:relative;overflow:hidden;cursor:pointer}
+.seasons{--k:calc(100cqw/1080);--h:calc(1240*var(--k));padding:calc(10*var(--k)) 0 calc(150*var(--k));position:relative;overflow:hidden}
+.bars{display:flex;gap:calc(10*var(--k));margin:0 calc(80*var(--k)) calc(30*var(--k))}
+.bars i{flex:1;height:3px;background:rgba(43,33,25,.14);position:relative;overflow:hidden;cursor:pointer}
 .bars u{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#5B6BFF,#9A57E8,#FF6A4A,#FFC56A)}
 .bars i.done u{transform:scaleX(1)}
 .bars i.run u{animation:fill var(--dur,5s) linear forwards}
 .seasons.paused .bars i.run u{animation-play-state:paused}
 @keyframes fill{to{transform:scaleX(1)}}
-.strips{display:flex;gap:calc(8*var(--k));height:calc(780*var(--k));touch-action:pan-y}
+.strips{display:flex;gap:calc(6*var(--k));height:var(--h);touch-action:pan-y}
 .strip{all:unset;position:relative;flex:1 1 0;overflow:hidden;cursor:pointer;transition:flex-grow .9s cubic-bezier(.7,0,.2,1)}
-.strip.on{flex-grow:3}
-.pan{position:absolute;top:0;height:100%;width:calc(780*var(--k)*1080/469);left:calc(50% - var(--c)*780*var(--k)*1080/469);
-  background:url(img/seasons.jpg) center/100% 100% no-repeat;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .9s;transform:scale(1.08);filter:saturate(.55) brightness(.92)}
+.strip.on{flex-grow:3.4}
+.pan{position:absolute;top:0;height:100%;width:calc(var(--h)*1080/469);left:calc(50% - var(--c)*var(--h)*1080/469);
+  background:url(img/seasons.jpg) center/100% 100% no-repeat;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .9s;transform:scale(1.1);filter:saturate(.5) brightness(.9)}
 .strip.on .pan{transform:scale(1);filter:none}
-.strip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.28),transparent 40%);pointer-events:none}
-.v{position:absolute;left:50%;top:calc(36*var(--k));transform:translateX(-50%);color:#fff;font-size:calc(30*var(--k));font-weight:300;z-index:2;transition:opacity .5s}
+.strip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.32),transparent 36%);pointer-events:none}
+.v{position:absolute;left:50%;top:calc(46*var(--k));transform:translateX(-50%);color:#fff;font-size:calc(40*var(--k));font-weight:300;z-index:2;transition:opacity .5s}
 .strip.on .v{opacity:0}
-.lab{position:absolute;left:calc(30*var(--k));top:calc(30*var(--k));z-index:2;color:#fff;display:flex;flex-direction:column;gap:calc(6*var(--k));opacity:0;transform:translateY(8px);transition:opacity .6s .35s,transform .6s .35s}
+.lab{position:absolute;left:calc(44*var(--k));top:calc(44*var(--k));z-index:2;color:#fff;display:flex;flex-direction:column;gap:calc(10*var(--k));opacity:0;transform:translateY(10px);transition:opacity .6s .35s,transform .6s .35s}
 .strip.on .lab{opacity:1;transform:none}
-.lab em{font-style:normal;font-size:calc(15*var(--k));letter-spacing:.3em;opacity:.85}
-.lab b{font-size:calc(64*var(--k));font-weight:300;line-height:1}
-.cards{position:relative;margin-top:calc(46*var(--k));min-height:calc(330*var(--k))}
-.card{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateX(calc(60*var(--k)));transition:opacity .5s,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-.card.left{transform:translateX(calc(-60*var(--k)))}
+.lab em{font-style:normal;font-size:calc(20*var(--k));letter-spacing:.35em;opacity:.9}
+.lab b{font-size:calc(110*var(--k));font-weight:300;line-height:1}
+.cards{position:relative;margin:calc(56*var(--k)) calc(80*var(--k)) 0;min-height:calc(400*var(--k))}
+.card{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateX(calc(70*var(--k)));transition:opacity .5s,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.card.left{transform:translateX(calc(-70*var(--k)))}
 .card.on{opacity:1;transform:none;transition-delay:.18s;pointer-events:auto}
-.eb{font-size:calc(18*var(--k));letter-spacing:.35em;color:rgba(43,33,25,.5)}
-.card h3{display:flex;align-items:baseline;gap:calc(22*var(--k));margin:calc(18*var(--k)) 0 calc(20*var(--k));font-weight:300}
-.card h3 b{font-size:calc(64*var(--k));font-weight:500;line-height:1}
-.card h3 span{font-size:calc(34*var(--k));font-weight:300}
-.tx{font-size:calc(25*var(--k));line-height:1.8;color:#5E5148}
-.hint{font-size:calc(19*var(--k));letter-spacing:.2em;color:rgba(43,33,25,.45);margin-top:calc(10*var(--k))}
+.eb{font-size:calc(20*var(--k));letter-spacing:.35em;color:rgba(43,33,25,.5)}
+.card h3{display:flex;align-items:baseline;gap:calc(26*var(--k));margin:calc(20*var(--k)) 0 calc(24*var(--k));font-weight:300}
+.card h3 b{font-size:calc(84*var(--k));font-weight:500;line-height:1}
+.card h3 span{font-size:calc(42*var(--k));font-weight:300}
+.tx{font-size:calc(29*var(--k));line-height:1.8;color:#5E5148}
+.hint{font-size:calc(21*var(--k));letter-spacing:.2em;color:rgba(43,33,25,.45);margin:calc(10*var(--k)) calc(80*var(--k)) 0}
+/* 热像颗粒画布 */
+.heat canvas,.heat .top{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
 /* 对比表 */
 .cmp{--k:calc(100cqw/1080);--cw:calc(440*var(--k));--gp:calc(36*var(--k));padding:0 calc(60*var(--k)) calc(120*var(--k));touch-action:pan-y;position:relative}
 .cmp .chead,.cmp .crow{display:grid;grid-template-columns:calc(504*var(--k)) var(--cw);column-gap:var(--gp)}
@@ -74,7 +76,7 @@ nav a.on{background:rgba(255,255,255,.6);color:#2B2119}
 @media (max-width:1000px){nav{display:none}body{background:#ECE9E4}main{box-shadow:none}}
 </style></head><body>
 <nav><h1>栖息地 AI 超恒<br>简约版长图 · 审阅</h1><a href="#s01">01 开头</a><a href="#s02">02 不适的原因</a><a href="#s03">03 PART01 五恒</a><a href="#s04">04 一天的变化</a><a href="#s05">05 PART02 AI超恒</a><a href="#s06">06 AI综合分析</a><a href="#s07">07 风和水的原理</a><a href="#s08">08 山洞原理用在家里</a><a href="#s09">09 PART03 引言</a><a href="#s10">10 体验01 恒温</a><a href="#s11">11 体验02 恒湿</a><a href="#s12">12 体验03 恒氧</a><a href="#s13">13 体验04 恒洁</a><a href="#s14">14 体验05 恒静</a><a href="#s15">15 体验06 能耗</a><a href="#s16">16 PART04</a><a href="#s17">17 PART05</a><a href="#s18">18 结尾</a></nav>
-<main><section id="s01" data-n="01 开头"><img src="img/s01.jpg" alt="01 开头" loading="eager"></section><section id="s02" data-n="02 不适的原因"><img src="img/s02.jpg" alt="02 不适的原因" loading="eager"></section><section id="s03" data-n="03 PART01 五恒"><img src="img/s03.jpg" alt="03 PART01 五恒" loading="lazy"></section><section id="s04" data-n="04 一天的变化"><img src="img/s04.jpg" alt="04 一天的变化" loading="lazy"></section><section id="s05" data-n="05 PART02 AI超恒"><img src="img/s05.jpg" alt="05 PART02 AI超恒" loading="lazy"></section><section id="s06" data-n="06 AI综合分析"><img src="img/s06.jpg" alt="06 AI综合分析" loading="lazy"></section><section id="s07" data-n="07 风和水的原理"><video src="img/heat.mp4" poster="img/s07.jpg" autoplay loop muted playsinline webkit-playsinline preload="auto"></video></section><section id="s08" data-n="08 山洞原理用在家里"><img src="img/s08.jpg" alt="08 山洞原理用在家里" loading="lazy"></section><section id="s09" data-n="09 PART03 引言"><img src="img/s09.jpg" alt="09 PART03 引言"><div class="cmp" id="cmp">
+<main><section id="s01" data-n="01 开头"><img src="img/s01.jpg" alt="01 开头" loading="eager"></section><section id="s02" data-n="02 不适的原因"><img src="img/s02.jpg" alt="02 不适的原因" loading="eager"></section><section id="s03" data-n="03 PART01 五恒"><img src="img/s03.jpg" alt="03 PART01 五恒" loading="lazy"></section><section id="s04" data-n="04 一天的变化"><img src="img/s04.jpg" alt="04 一天的变化" loading="lazy"></section><section id="s05" data-n="05 PART02 AI超恒"><img src="img/s05.jpg" alt="05 PART02 AI超恒" loading="lazy"></section><section id="s06" data-n="06 AI综合分析"><img src="img/s06.jpg" alt="06 AI综合分析" loading="lazy"></section><section id="s07" data-n="07 风和水的原理" class="heat"><img src="img/heat_base.jpg" alt="07 风和水的原理"><canvas id="heatcv"></canvas><img class="top" src="img/heat_top.webp" alt=""></section><section id="s08" data-n="08 山洞原理用在家里"><img src="img/s08.jpg" alt="08 山洞原理用在家里" loading="lazy"></section><section id="s09" data-n="09 PART03 引言"><img src="img/s09.jpg" alt="09 PART03 引言"><div class="cmp" id="cmp">
   <div class="chead"><div class="cl"><em>HABITAT · AI CLIMATE</em><b>栖息地超恒气候系统</b><u></u></div>
     <div class="cr"><div class="trk" style="--r:0"><div class="it"><em>VS · 01 / 02</em><b>传统五恒系统</b></div><div class="it"><em>VS · 02 / 02</em><b>中央空调＋新风＋地暖系统</b></div></div>
       <div class="sw"><button data-d="0" class="on" aria-label="传统五恒"></button><button data-d="1" aria-label="中央空调+新风+地暖"></button></div></div></div>
@@ -113,10 +115,30 @@ nav a.on{background:rgba(255,255,255,.6);color:#2B2119}
  new IntersectionObserver(es=>es.forEach(e=>{ visible=e.isIntersecting; root.classList.toggle('paused',!visible); if(visible){ go(cur); } else clearTimeout(timer); }),{threshold:.35}).observe(root);
  go(0);
 })();
+(()=>{const cv=document.getElementById('heatcv'); if(!cv) return; const sec=cv.parentElement; const ctx=cv.getContext('2d');
+ let P=null, img=null, W=0, H=0, sc=1, run=false, last=0, t0=performance.now();
+ const BX=180,BY=780,BW=1500,BH=1874, CX=BX+BW*.5, CY=BY+BH*.30;
+ const cool=[[123,92,255],[154,87,232],[91,107,255],[110,130,255]], hot=[[255,106,74],[255,150,70],[255,197,106],[255,236,190]];
+ function size(){ const dpr=Math.min(window.devicePixelRatio||1,2); W=Math.round(sec.clientWidth*dpr); H=Math.round(W*2060/1080); sc=W/1080; cv.width=W; cv.height=H; img=ctx.createImageData(W,H); }
+ function frame(now){ if(!run) return; requestAnimationFrame(frame); if(now-last<33) return; last=now; if(!P) return;
+  const t=(now-t0)/1000, d=img.data; d.fill(0); const n=P.length/8, TAU=Math.PI*2, big=Math.max(2,Math.round(sc*2.6));
+  for(let i=0;i<n;i++){ const o=i*8, code=P[o+5], sp=Math.floor(code/100), ci=Math.floor(code/10)%10, bg=code%10, wb=P[o+7], wph=wb%1, ba=Math.floor(wb)/100;
+   const k=((t/4)*sp+P[o+4])%1, vx=P[o+2], vy=P[o+3];
+   const x=P[o]+vx*k+Math.sin(TAU*(2*k+wph))*P[o+6], y=P[o+1]+vy*k;
+   const Lk=Math.sqrt(vx*vx+vy*vy)*k; let a=ba*Math.pow(Math.sin(Math.PI*k),.8)*Math.min(1,Math.max(.15,1-Lk/320)); if(a<.02) continue;
+   const r=Math.hypot((x-CX)/(BW*.22),(y-CY)/(BH*.24)), w=Math.min(1,Math.max(0,1.2-r)), c0=cool[ci], c1=hot[ci];
+   const cr=c0[0]+(c1[0]-c0[0])*w, cg=c0[1]+(c1[1]-c0[1])*w, cb=c0[2]+(c1[2]-c0[2])*w;
+   const px=(x*sc)|0, py=(y*sc)|0, s=bg?big:1;
+   for(let yy=py;yy<py+s;yy++){ if(yy<0||yy>=H) continue; for(let xx=px;xx<px+s;xx++){ if(xx<0||xx>=W) continue; const j=(yy*W+xx)*4, a0=d[j+3]/255, oa=a+a0*(1-a);
+     d[j]=(cr*a+d[j]*a0*(1-a))/oa; d[j+1]=(cg*a+d[j+1]*a0*(1-a))/oa; d[j+2]=(cb*a+d[j+2]*a0*(1-a))/oa; d[j+3]=oa*255; } } }
+  ctx.putImageData(img,0,0); }
+ fetch('img/heat_particles.bin').then(r=>r.arrayBuffer()).then(b=>{ P=new Float32Array(b); });
+ size(); addEventListener('resize',()=>{ size(); });
+ new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!run){ run=true; requestAnimationFrame(frame); } else if(!e.isIntersecting) run=false; }),{threshold:0}).observe(sec);
+})();
 (()=>{const links=[...document.querySelectorAll('nav a')];
  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); }),{rootMargin:'-45% 0px -50% 0px'});
  document.querySelectorAll('section').forEach(s=>io.observe(s));
- const v=document.querySelector('video'); if(v){ const p=()=>v.play().catch(()=>{}); document.addEventListener('touchstart',p,{once:true}); p(); }
 })();
 </script>
 </body></html>
