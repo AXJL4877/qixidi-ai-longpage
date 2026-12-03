@@ -2,94 +2,356 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>栖息地 AI 超恒 · 长图审阅</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:#d9d5cf;font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;color:#2B2119}
-main{width:min(100vw,540px);margin:0 auto;background:#ECE9E4;box-shadow:0 0 60px rgba(43,33,25,.18);container-type:inline-size}
+<title>一文读懂｜栖息地 AI 超恒气候系统</title>
+<style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--gold:#724c00;--tan:#ac845f;--brown:#927459;--ink3:#535353;--green:#408013;--green2:#2f7a49;--cream:#fbf4e7}
+html{-webkit-text-size-adjust:100%}
+body{background:#d8d2c8;font-family:"OPlusSans 3.0","PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",-apple-system,sans-serif;color:var(--gold);-webkit-font-smoothing:antialiased}
+main{width:min(100vw,540px);margin:0 auto;background:#fff;box-shadow:0 0 60px rgba(60,40,20,.18);container-type:inline-size;overflow:hidden}
+main>*{--u:calc(100cqw/1080)}
 section{position:relative}
-section>img,section>video{width:100%;display:block}
-/* 1 设计像素 = 100cqw/1080 */
-.seasons{--k:calc(100cqw/1080);--h:calc(1240*var(--k));padding:calc(10*var(--k)) 0 calc(150*var(--k));position:relative;overflow:hidden}
-.bars{display:flex;gap:calc(10*var(--k));margin:0 calc(80*var(--k)) calc(30*var(--k))}
-.bars i{flex:1;height:3px;background:rgba(43,33,25,.14);position:relative;overflow:hidden;cursor:pointer}
-.bars u{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#5B6BFF,#9A57E8,#FF6A4A,#FFC56A)}
-.bars i.done u{transform:scaleX(1)}
-.bars i.run u{animation:fill var(--dur,5s) linear forwards}
-.seasons.paused .bars i.run u{animation-play-state:paused}
-@keyframes fill{to{transform:scaleX(1)}}
-.strips{display:flex;gap:calc(6*var(--k));height:var(--h);touch-action:pan-y}
-.strip{all:unset;position:relative;flex:1 1 0;overflow:hidden;cursor:pointer;transition:flex-grow .9s cubic-bezier(.7,0,.2,1)}
-.strip.on{flex-grow:3.4}
-.pan{position:absolute;top:0;height:100%;width:calc(var(--h)*1080/469);left:calc(50% - var(--c)*var(--h)*1080/469);
-  background:url(img/seasons.jpg) center/100% 100% no-repeat;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .9s;transform:scale(1.1);filter:saturate(.5) brightness(.9)}
-.strip.on .pan{transform:scale(1);filter:none}
-.strip::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.32),transparent 36%);pointer-events:none}
-.v{position:absolute;left:50%;top:calc(46*var(--k));transform:translateX(-50%);color:#fff;font-size:calc(40*var(--k));font-weight:300;z-index:2;transition:opacity .5s}
-.strip.on .v{opacity:0}
-.lab{position:absolute;left:calc(44*var(--k));top:calc(44*var(--k));z-index:2;color:#fff;display:flex;flex-direction:column;gap:calc(10*var(--k));opacity:0;transform:translateY(10px);transition:opacity .6s .35s,transform .6s .35s}
-.strip.on .lab{opacity:1;transform:none}
-.lab em{font-style:normal;font-size:calc(20*var(--k));letter-spacing:.35em;opacity:.9}
-.lab b{font-size:calc(110*var(--k));font-weight:300;line-height:1}
-.cards{position:relative;margin:calc(56*var(--k)) calc(80*var(--k)) 0;min-height:calc(400*var(--k))}
-.card{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateX(calc(70*var(--k)));transition:opacity .5s,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-.card.left{transform:translateX(calc(-70*var(--k)))}
-.card.on{opacity:1;transform:none;transition-delay:.18s;pointer-events:auto}
-.eb{font-size:calc(20*var(--k));letter-spacing:.35em;color:rgba(43,33,25,.5)}
-.card h3{display:flex;align-items:baseline;gap:calc(26*var(--k));margin:calc(20*var(--k)) 0 calc(24*var(--k));font-weight:300}
-.card h3 b{font-size:calc(84*var(--k));font-weight:500;line-height:1}
-.card h3 span{font-size:calc(42*var(--k));font-weight:300}
-.tx{font-size:calc(29*var(--k));line-height:1.8;color:#5E5148}
-.hint{font-size:calc(21*var(--k));letter-spacing:.2em;color:rgba(43,33,25,.45);margin:calc(10*var(--k)) calc(80*var(--k)) 0}
-/* 热像颗粒画布 */
-.heat canvas,.heat .top{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}
+button{font:inherit;color:inherit}
+
+/* ===== 原稿部分：底图 + 实时文字 ===== */
+.orig{overflow:hidden}
+.orig .tile{position:absolute;left:0;width:100%;display:block}
+.orig .t{position:absolute;margin:0;white-space:pre-wrap;z-index:2;font-feature-settings:"palt" 0}
+.orig .cave{position:absolute;left:0;width:100%;display:block;z-index:1}
+#bodycv{position:absolute;left:0;width:100%;z-index:1;pointer-events:none}
+
+/* 开头 */
+.hero{position:absolute;left:0;top:0;width:100%;height:calc(1616*var(--u));overflow:hidden;z-index:1}
+.hero>img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(36,26,18,.55) 0,rgba(36,26,18,.18) 24%,rgba(36,26,18,0) 40%,rgba(146,116,89,0) 70%,rgba(146,116,89,.75) 90%,#927459 100%)}
+.glass{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 calc(8*var(--u)) calc(26*var(--u)) rgba(40,25,10,.16)}
+.sym{all:unset;position:absolute;z-index:3;display:flex;align-items:center;height:calc(74*var(--u));margin-top:calc(-37*var(--u));border-radius:calc(37*var(--u));cursor:pointer;
+  padding:0 calc(17*var(--u));transition:background .5s,border-color .5s,box-shadow .5s,backdrop-filter .5s;border:1.5px solid transparent}
+.sym.r{margin-left:calc(-37*var(--u))}
+.sym.l{flex-direction:row-reverse;transform:translateX(-100%);margin-left:calc(37*var(--u))}
+.sym i{position:relative;flex:none;width:calc(40*var(--u));height:calc(40*var(--u));border-radius:50%;background:#fff;box-shadow:0 0 calc(18*var(--u)) rgba(255,255,255,.7)}
+.sym i::after{content:"";position:absolute;inset:calc(-8*var(--u));border-radius:50%;border:1.5px solid rgba(255,255,255,.9);animation:ping 2.4s ease-out infinite}
+.sym:nth-of-type(2) i::after{animation-delay:.5s}.sym:nth-of-type(3) i::after{animation-delay:1s}.sym:nth-of-type(4) i::after{animation-delay:1.5s}.sym:nth-of-type(5) i::after{animation-delay:2s}
+.sym b{font-size:calc(34.5*var(--u));font-weight:500;color:#fff;white-space:nowrap;max-width:0;overflow:hidden;opacity:0;transition:max-width .6s cubic-bezier(.2,.7,.2,1),opacity .4s,margin .6s;text-shadow:0 1px 6px rgba(40,25,10,.25)}
+.sym.on{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 calc(8*var(--u)) calc(26*var(--u)) rgba(40,25,10,.16)}
+.sym.on b{max-width:calc(300*var(--u));opacity:1;margin:0 calc(8*var(--u)) 0 calc(14*var(--u))}
+.sym.l.on b{margin:0 calc(14*var(--u)) 0 calc(8*var(--u))}
+.sym.on i::after{animation:none;opacity:0}
+@keyframes ping{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.6)}}
+
+/* 开关（原稿玻璃胶囊语言） */
+.tg{all:unset;position:absolute;z-index:4;display:flex;align-items:center;gap:calc(16*var(--u));height:calc(74*var(--u));padding:0 calc(30*var(--u)) 0 calc(17*var(--u));border-radius:calc(37*var(--u));cursor:pointer;white-space:nowrap}
+.tg i{position:relative;flex:none;width:calc(40*var(--u));height:calc(40*var(--u));border-radius:50%;border:calc(3*var(--u)) solid #fff;transition:background .4s}
+.tg i::before{content:"";position:absolute;inset:calc(7*var(--u));border-radius:50%;background:#fff;transform:scale(.55);transition:transform .45s cubic-bezier(.3,1.5,.5,1),background .4s}
+.tg i::after{content:"";position:absolute;inset:calc(-10*var(--u));border-radius:50%;border:1.5px solid rgba(255,255,255,.9);animation:ping 2.2s ease-out infinite}
+.tg b{font-size:calc(32*var(--u));font-weight:500;color:#fff;text-shadow:0 1px 6px rgba(40,25,10,.3)}
+.ix.on .tg i::before{transform:scale(1);background:#ffd9a8}
+.ix.on .tg i,.ix.touched .tg i{}
+.ix.on .tg i::after,.ix.touched .tg i::after{animation:none;opacity:0}
+.xp .tg{background:rgba(58,40,22,.26);border-color:rgba(255,255,255,.6)}
+.ix.on .tg{background:rgba(255,255,255,.26)}.xp .ix.on .tg{background:rgba(58,40,22,.34)}
+
+/* ===== PART 03 ===== */
+.part{padding:calc(150*var(--u)) 0 0}
+.part h2{margin:0 calc(72*var(--u));font-size:calc(78.8*var(--u));line-height:1.39;font-weight:700;color:var(--gold)}
+.part .intro{margin:calc(56*var(--u)) calc(72*var(--u)) 0;font-size:calc(36*var(--u));line-height:1.6;font-weight:500;color:var(--gold)}
+.glasscard{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.42));border:1.5px solid #fff;border-radius:calc(22*var(--u));
+  box-shadow:0 calc(14*var(--u)) calc(40*var(--u)) rgba(114,76,0,.08),inset 0 1px 0 #fff}
+
 /* 对比表 */
-.cmp{--k:calc(100cqw/1080);--cw:calc(440*var(--k));--gp:calc(36*var(--k));padding:0 calc(60*var(--k)) calc(120*var(--k));touch-action:pan-y;position:relative}
-.cmp .chead,.cmp .crow{display:grid;grid-template-columns:calc(504*var(--k)) var(--cw);column-gap:var(--gp)}
-.cmp .cl{background:rgba(255,255,255,.5);padding:calc(30*var(--k)) calc(28*var(--k)) calc(30*var(--k)) calc(64*var(--k));position:relative}
-.cmp .cr{overflow:hidden;padding:calc(30*var(--k)) 0;position:relative}
-.cmp .crow{border-top:1px solid rgba(43,33,25,.1)}
+.cmp{--cw:calc(400*var(--u));--gp:calc(30*var(--u));margin:calc(80*var(--u)) calc(40*var(--u)) 0;padding:calc(8*var(--u)) calc(24*var(--u)) calc(30*var(--u));touch-action:pan-y;position:relative;overflow:hidden}
+.cmp .chead,.cmp .crow{display:grid;grid-template-columns:calc(500*var(--u)) var(--cw);column-gap:var(--gp)}
+.cmp .cl{padding:calc(30*var(--u)) calc(10*var(--u)) calc(30*var(--u)) calc(54*var(--u));position:relative}
+.cmp .cr{overflow:hidden;padding:calc(30*var(--u)) 0;position:relative}
+.cmp .crow{border-top:1px solid rgba(114,76,0,.12)}
+.cmp .crow .cl{background:linear-gradient(90deg,rgba(255,236,204,.0),rgba(255,236,204,.45))}
 .cmp .trk{display:flex;gap:var(--gp);width:calc(var(--cw)*2 + var(--gp));transition:transform .75s cubic-bezier(.75,0,.2,1);transition-delay:calc(var(--r)*45ms)}
 .cmp.s1 .trk{transform:translateX(calc(-1*(var(--cw) + var(--gp))))}
 .cmp .it{width:var(--cw);flex:none;transition:opacity .5s;transition-delay:calc(var(--r)*45ms)}
-.cmp:not(.s1) .it:nth-child(2),.cmp.s1 .it:nth-child(1){opacity:.25}
-.cmp b{display:block;font-size:calc(28*var(--k));font-weight:500;line-height:1.4;color:#2B2119}
-.cmp span{display:block;margin-top:calc(10*var(--k));font-size:calc(23*var(--k));line-height:1.7;color:#5E5148}
-.cmp .cr b{font-weight:400;color:#5E5148}.cmp .cr span{color:#8a7e74}
-.cmp .cl i{position:absolute;left:calc(22*var(--k));top:calc(36*var(--k));font-style:normal;font-family:Poppins,-apple-system,sans-serif;font-weight:300;font-size:calc(17*var(--k));color:rgba(43,33,25,.4)}
-.cmp .chead{position:sticky;top:0;z-index:5;background:rgba(236,233,228,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.cmp .chead .cl{padding-left:calc(28*var(--k));background:rgba(255,255,255,.72)}
-.cmp .chead b{font-size:calc(30*var(--k))}
-.cmp .chead em{display:block;font-style:normal;font-size:calc(15*var(--k));letter-spacing:.3em;color:rgba(43,33,25,.45);margin-bottom:calc(10*var(--k))}
-.cmp .chead .cl u{position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#5B6BFF,#9A57E8,#FF6A4A,#FFC56A)}
-.cmp .sw{position:absolute;right:0;bottom:calc(14*var(--k));display:flex;gap:6px}
-.cmp .sw button{all:unset;width:14px;height:3px;border-radius:2px;background:rgba(43,33,25,.18);cursor:pointer;transition:width .4s,background .4s}
-.cmp .sw button.on{width:26px;background:#2B2119}
-.cmp .chint{display:flex;justify-content:space-between;margin-top:calc(24*var(--k));font-size:calc(19*var(--k));letter-spacing:.18em;color:rgba(43,33,25,.45)}
+.cmp:not(.s1) .it:nth-child(2),.cmp.s1 .it:nth-child(1){opacity:.2}
+.cmp b{display:block;font-size:calc(29*var(--u));font-weight:700;line-height:1.4;color:var(--gold)}
+.cmp span{display:block;margin-top:calc(10*var(--u));font-size:calc(23*var(--u));line-height:1.7;color:#8a6a3f}
+.cmp .cr b{font-weight:500;color:#7d6b58}.cmp .cr span{color:#a39484}
+.cmp .cl i{position:absolute;left:calc(12*var(--u));top:calc(34*var(--u));font-style:normal;font-weight:700;font-size:calc(20*var(--u));color:var(--tan)}
+.cmp .chead{position:sticky;top:0;z-index:5}
+.cmp .chead .cl{padding-left:calc(12*var(--u))}
+.cmp .chead b{font-size:calc(32*var(--u))}
+.cmp .chead em{display:block;font-style:normal;font-size:calc(19*var(--u));letter-spacing:.2em;color:var(--tan);margin-bottom:calc(8*var(--u))}
+.cmp .chead .cl u{position:absolute;left:calc(12*var(--u));right:calc(10*var(--u));bottom:calc(18*var(--u));height:calc(5*var(--u));border-radius:3px;background:linear-gradient(90deg,#e6c79a,var(--gold))}
+.cmp .sw{position:absolute;right:0;bottom:calc(10*var(--u));display:flex;gap:6px}
+.cmp .sw button{all:unset;width:14px;height:3px;border-radius:2px;background:rgba(114,76,0,.2);cursor:pointer;transition:width .4s,background .4s}
+.cmp .sw button.on{width:26px;background:var(--gold)}
+.cmp .chint{display:flex;justify-content:space-between;margin-top:calc(20*var(--u));font-size:calc(22*var(--u));letter-spacing:.12em;color:var(--tan)}
 .cmp .chint .r{opacity:0;transition:opacity .4s}.cmp.s1 .chint .r{opacity:1}.cmp.s1 .chint .l{opacity:.25}
 .cmp.nudge .trk{animation:nudge 1.4s cubic-bezier(.4,0,.2,1)}
-@keyframes nudge{30%{transform:translateX(calc(-60*var(--k)))}60%{transform:none}}
-nav{position:fixed;left:24px;top:24px;bottom:24px;width:190px;overflow:auto;font-size:12px;line-height:1;display:flex;flex-direction:column;gap:2px}
+@keyframes nudge{30%{transform:translateX(calc(-60*var(--u)))}60%{transform:none}}
+
+/* 体验模块 */
+.xp{padding-top:calc(190*var(--u))}
+.xh{margin:0 calc(72*var(--u))}
+.eyebrow{display:flex;align-items:baseline;gap:calc(20*var(--u));font-size:calc(40*var(--u));font-weight:500;color:var(--tan)}
+.eyebrow em{font-style:normal;font-weight:700;font-size:calc(40*var(--u));color:#fff;background:linear-gradient(180deg,#c9a27a,#a07a52);border-radius:calc(10*var(--u));padding:0 calc(12*var(--u));line-height:1.35}
+.xh h3{margin-top:calc(16*var(--u));font-size:calc(72*var(--u));line-height:1.39;font-weight:700;color:var(--gold)}
+.lead{margin-top:calc(40*var(--u));font-size:calc(34*var(--u));line-height:1.6;font-weight:500;color:var(--gold)}
+.ph{position:relative;margin-top:calc(60*var(--u));overflow:hidden}
+.ph>img{width:100%;height:100%;object-fit:cover;display:block;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%)}
+.fx{position:absolute;inset:0;pointer-events:none}
+.warm{background:radial-gradient(60% 45% at 30% 60%,rgba(255,170,100,.32),transparent 70%),radial-gradient(55% 40% at 75% 45%,rgba(255,190,120,.26),transparent 70%);opacity:0;transition:opacity 1.6s}
+.ix.on .warm{opacity:1}
+.mist{background:rgba(250,248,244,.22);transition:background 1.4s}.ix.on .mist{background:rgba(250,248,244,0)}
+.mist i{position:absolute;left:-10%;top:-6%;width:120%;height:100%;background:url(img/mist.webp) center/100% 100% no-repeat;opacity:.95;animation:drift 9s ease-in-out infinite alternate;transition:opacity 1.4s,filter 1.4s,transform 1.6s}
+.mist i+i{transform:scaleX(-1);top:14%;opacity:.6;animation-duration:12s;animation-direction:alternate-reverse}
+@keyframes drift{from{translate:-4% 0}to{translate:4% -3%}}
+.ix.on .mist i{opacity:0;filter:blur(12px);translate:0 -10%}
+.o2 span{position:absolute;width:calc(92*var(--u)*var(--s));height:calc(92*var(--u)*var(--s));margin:calc(-46*var(--u)*var(--s));border-radius:50%;display:grid;place-items:center;
+  font-size:calc(28*var(--u)*var(--s));font-weight:700;color:#fff;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75),rgba(255,255,255,.14) 45%,rgba(190,230,255,.12) 70%,rgba(255,255,255,.5));
+  border:1.5px solid rgba(255,255,255,.8);box-shadow:0 0 calc(24*var(--u)) rgba(255,255,255,.35);text-shadow:0 1px 4px rgba(0,60,90,.3);
+  opacity:0;transform:translateY(calc(60*var(--u))) scale(.6);transition:opacity .8s calc(var(--d)*.6),transform 1.2s calc(var(--d)*.6) cubic-bezier(.2,.8,.2,1)}
+.ix.on .o2 span{opacity:1;transform:none;animation:bob 4.5s calc(1.4s + var(--d)) ease-in-out infinite}
+@keyframes bob{50%{translate:0 calc(-22*var(--u))}}
+.odor svg{width:100%;height:100%;overflow:visible}
+.odor g path{fill:none;stroke:rgba(118,104,30,.92);stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,255,230,.6))}
+.odor g{animation:stink 3.2s var(--d) ease-in-out infinite;transform-box:fill-box;transition:opacity 1.2s}
+@keyframes stink{0%{opacity:0;translate:0 20px}30%{opacity:1}100%{opacity:0;translate:0 -60px}}
+.ix.on .odor g{animation:none;opacity:0}
+.wave{display:flex;align-items:center;gap:calc(6*var(--u));padding:0 calc(72*var(--u));top:auto;height:calc(140*var(--u));bottom:calc(270*var(--u))}
+.wave i{flex:1;height:100%;border-radius:4px;background:rgba(255,255,255,.85);transform:scaleY(var(--h));animation:eq 1.1s var(--d) ease-in-out infinite alternate;transition:transform .9s}
+@keyframes eq{from{transform:scaleY(calc(var(--h)*.35))}to{transform:scaleY(var(--h))}}
+.ix.on .wave i{animation:none;transform:scaleY(.04)}
+.wave em{position:absolute;right:calc(72*var(--u));top:calc(-70*var(--u));font-style:normal;font-weight:700;font-size:calc(48*var(--u));color:#fff;opacity:0;transition:opacity .8s .6s;text-shadow:0 2px 10px rgba(30,30,60,.35)}
+.ix.on .wave em{opacity:1}
+
+/* 数据卡 */
+.data{position:relative;display:grid;gap:calc(24*var(--u));margin:calc(10*var(--u)) calc(72*var(--u)) 0}
+.data.g2{grid-template-columns:1fr 1fr}.data.g3{grid-template-columns:1fr 1fr 1fr;gap:calc(18*var(--u))}.data.g1{grid-template-columns:1fr}
+.dc{padding:calc(30*var(--u)) calc(30*var(--u)) calc(32*var(--u));transition:filter .8s,opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.dc .lab{font-size:calc(26*var(--u));font-weight:500;letter-spacing:.12em;color:var(--tan)}
+.dc .val{display:flex;align-items:baseline;gap:calc(6*var(--u));margin-top:calc(8*var(--u));white-space:nowrap}
+.dc .v{font-size:calc(82*var(--u));font-weight:700;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+.dc small{font-size:calc(28*var(--u));font-weight:700;color:var(--gold)}
+.dc .note{margin-top:calc(10*var(--u));font-size:calc(22*var(--u));line-height:1.5;color:#a08a6e}
+.g3 .dc{padding:calc(26*var(--u)) calc(20*var(--u))}.g3 .dc .v{font-size:calc(52*var(--u))}.g3 .dc small{font-size:calc(22*var(--u))}.g3 .dc .lab{font-size:calc(22*var(--u));letter-spacing:.04em}
+.g1 .dc{display:grid;grid-template-columns:auto 1fr;column-gap:calc(36*var(--u));align-items:center}.g1 .dc .lab{grid-column:2}.g1 .dc .val{grid-row:1/span 2;grid-column:1}.g1 .dc .note{grid-column:2}
+.g1 .dc .v{font-size:calc(120*var(--u))}
+.xp .data:not(.on) .dc{filter:blur(calc(10*var(--u)));opacity:.38;transform:translateY(calc(16*var(--u)))}
+.dh{position:absolute;z-index:2;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:calc(28*var(--u));font-weight:500;letter-spacing:.14em;color:var(--gold);transition:opacity .5s;pointer-events:none}
+.dh::before,.dh::after{content:"";display:inline-block;vertical-align:middle;width:calc(50*var(--u));border-top:1.5px dashed rgba(114,76,0,.45);margin:0 calc(16*var(--u))}
+.data.on .dh{opacity:0}
+.xp .body{margin:calc(46*var(--u)) calc(72*var(--u)) 0;font-size:calc(29*var(--u));line-height:1.85;color:#8a6a3f;font-weight:400}
+
+/* 能耗 · 四季滑动 */
+.energy .data{margin-top:calc(50*var(--u))}
+.sea{margin-top:calc(80*var(--u));--H:calc(1100*var(--u))}
+.tabs{display:flex;margin:0 calc(72*var(--u)) calc(30*var(--u));gap:calc(16*var(--u))}
+.tabs button{all:unset;flex:1;cursor:pointer;display:flex;flex-direction:column;gap:calc(14*var(--u))}
+.tabs b{font-size:calc(36*var(--u));font-weight:700;color:rgba(114,76,0,.35);transition:color .4s}
+.tabs button.on b{color:var(--gold)}
+.tabs u{display:block;height:calc(5*var(--u));border-radius:3px;background:rgba(114,76,0,.14);overflow:hidden}
+.tabs u i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e6c79a,var(--gold));transform-origin:left;transform:scaleX(0)}
+.tabs button.done u i{transform:scaleX(1)}
+.tabs button.on u i{transform:scaleX(var(--p,0))}
+.stage{position:relative}
+.pano{position:absolute;left:0;top:0;background:url(img/pano.jpg) 0 0/100% 100% no-repeat;will-change:transform}
+.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--H);z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(20,30,40,.28),transparent 22%,transparent 70%,rgba(251,244,231,.0) 88%,var(--cream) 100%)}
+.stage{overflow:hidden}
+.focus{position:absolute;left:0;top:0;height:var(--H);z-index:1;pointer-events:none;box-shadow:0 0 0 calc(3000*var(--u)) rgba(251,246,236,.42);will-change:transform}
+.track{position:relative;z-index:2;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+.win{height:var(--H);position:relative}
+.sn{position:absolute;left:calc(72*var(--u));top:calc(70*var(--u));font-size:calc(150*var(--u));font-weight:700;line-height:1;color:#fff;text-shadow:0 4px 30px rgba(20,30,40,.3)}
+.mode{position:absolute;left:calc(72*var(--u));top:calc(250*var(--u));padding:calc(14*var(--u)) calc(28*var(--u));border-radius:calc(40*var(--u));font-size:calc(30*var(--u));font-weight:500;color:#fff}
+.stx{margin:calc(-90*var(--u)) calc(72*var(--u)) 0;position:relative}
+.stx p{font-size:calc(31*var(--u));line-height:1.8;color:var(--gold);font-weight:500;min-height:calc(4*1.8*31*var(--u))}
+.hint{margin:calc(30*var(--u)) calc(72*var(--u)) 0;font-size:calc(24*var(--u));letter-spacing:.14em;color:var(--tan);text-align:center}
+
+/* PART 04 */
+.p4{background:linear-gradient(180deg,var(--cream) 0,#f6f6f4 calc(500*var(--u)),#fff 100%);padding-top:calc(220*var(--u));padding-bottom:calc(60*var(--u))}
+.p4 h2,.p4 .intro{color:var(--ink3)}
+.sub{margin:calc(110*var(--u)) calc(72*var(--u)) 0;font-size:calc(46*var(--u));font-weight:700;color:var(--ink3);display:flex;align-items:baseline;gap:calc(8*var(--u))}
+.sub b{font-size:calc(110*var(--u));line-height:1;background:linear-gradient(180deg,#9fd08a,#408013);-webkit-background-clip:text;background-clip:text;color:transparent}
+.adv{margin:calc(60*var(--u)) calc(72*var(--u)) 0}
+.an{font-size:calc(30*var(--u));font-weight:700;color:#4c911b;letter-spacing:.1em}
+.adv h4{margin-top:calc(10*var(--u));font-size:calc(44*var(--u));line-height:1.4;font-weight:700;color:var(--ink3)}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:calc(14*var(--u));margin-top:calc(30*var(--u))}
+.chips li{font-size:calc(25*var(--u));font-weight:500;color:#2f7a49;padding:calc(12*var(--u)) calc(22*var(--u));border-radius:calc(30*var(--u));background:rgba(234,243,214,.7);border:1.5px solid #fff;box-shadow:0 4px 14px rgba(64,128,19,.08)}
+.a1 img{display:block;width:100%;margin-top:calc(40*var(--u));border-radius:calc(22*var(--u))}
+.adv2{display:grid;grid-template-columns:1fr 1fr;gap:calc(24*var(--u));margin:calc(70*var(--u)) calc(72*var(--u)) 0}
+.adv2 .adv{margin:0;padding:calc(18*var(--u)) calc(18*var(--u)) calc(34*var(--u))}
+.adv2 img{display:block;width:100%;aspect-ratio:1/0.82;object-fit:cover;border-radius:calc(14*var(--u));margin-bottom:calc(26*var(--u))}
+.adv2 .an,.adv2 h4{padding:0 calc(10*var(--u))}
+.adv2 h4{font-size:calc(32*var(--u))}
+
+/* PART 05 */
+.p5{background:linear-gradient(180deg,#fff 0,#eef4e2 calc(700*var(--u)),#f5f9ee 100%);padding-top:calc(200*var(--u));padding-bottom:calc(40*var(--u))}
+.p5 h2{color:var(--green)}
+.p5 .data{margin-top:calc(70*var(--u))}
+.p5 .dc .lab,.p5 .dc .note{color:#5a8f4a}.p5 .dc .v,.p5 .dc small{color:var(--green)}
+.p5 .glasscard{box-shadow:0 calc(14*var(--u)) calc(40*var(--u)) rgba(64,128,19,.08),inset 0 1px 0 #fff}
+.p5 .intro{color:var(--green2)}
+.p5 .intro b{font-weight:700;color:var(--green)}
+.cert{display:block;width:calc(936*var(--u));margin:calc(70*var(--u)) auto 0;border-radius:calc(14*var(--u));box-shadow:0 calc(30*var(--u)) calc(60*var(--u)) rgba(30,80,60,.22)}
+
+/* 结尾 */
+.end{background:#f5f9ee;padding-top:calc(200*var(--u))}
+.end .intro{margin-top:0;color:var(--green2)}
+.end h2{margin-top:calc(46*var(--u));color:var(--green)}
+.endph{position:relative;margin-top:calc(40*var(--u))}
+.endph img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%)}
+.endph p{position:absolute;left:0;right:0;top:calc(250*var(--u));text-align:center;color:var(--green2);font-size:calc(34*var(--u));font-weight:500;line-height:1.6;text-shadow:0 0 30px rgba(255,255,255,.7)}
+.endph p b{display:block;margin-top:calc(8*var(--u));font-size:calc(72*var(--u));font-weight:700;color:var(--green)}
+
+nav{position:fixed;left:24px;top:24px;bottom:24px;width:200px;overflow:auto;font-size:12px;line-height:1;display:flex;flex-direction:column;gap:2px;color:#5e4a33}
 nav h1{font-size:13px;font-weight:600;margin-bottom:12px;line-height:1.5}
-nav a{color:#5E5148;text-decoration:none;padding:7px 10px;border-radius:6px}
-nav a.on{background:rgba(255,255,255,.6);color:#2B2119}
-@media (max-width:1000px){nav{display:none}body{background:#ECE9E4}main{box-shadow:none}}
+nav a{color:#7d6650;text-decoration:none;padding:7px 10px;border-radius:6px}
+nav a.on{background:rgba(255,255,255,.6);color:#3d2c18}
+@media (max-width:1000px){nav{display:none}body{background:#fff}main{box-shadow:none}}
+
+.orig{height:calc(17049*var(--u))}
+.p3{background:linear-gradient(180deg,rgb(244, 244, 244) 0,#fbf4e7 calc(700*var(--u)),#fbf4e7 100%)}
 </style></head><body>
-<nav><h1>栖息地 AI 超恒<br>简约版长图 · 审阅</h1><a href="#s01">01 开头</a><a href="#s02">02 不适的原因</a><a href="#s03">03 PART01 五恒</a><a href="#s04">04 一天的变化</a><a href="#s05">05 PART02 AI超恒</a><a href="#s06">06 AI综合分析</a><a href="#s07">07 风和水的原理</a><a href="#s08">08 山洞原理用在家里</a><a href="#s09">09 PART03 引言</a><a href="#s10">10 体验01 恒温</a><a href="#s11">11 体验02 恒湿</a><a href="#s12">12 体验03 恒氧</a><a href="#s13">13 体验04 恒洁</a><a href="#s14">14 体验05 恒静</a><a href="#s15">15 体验06 能耗</a><a href="#s16">16 PART04</a><a href="#s17">17 PART05</a><a href="#s18">18 结尾</a></nav>
-<main><section id="s01" data-n="01 开头"><img src="img/s01.jpg" alt="01 开头" loading="eager"></section><section id="s02" data-n="02 不适的原因"><img src="img/s02.jpg" alt="02 不适的原因" loading="eager"></section><section id="s03" data-n="03 PART01 五恒"><img src="img/s03.jpg" alt="03 PART01 五恒" loading="lazy"></section><section id="s04" data-n="04 一天的变化"><img src="img/s04.jpg" alt="04 一天的变化" loading="lazy"></section><section id="s05" data-n="05 PART02 AI超恒"><img src="img/s05.jpg" alt="05 PART02 AI超恒" loading="lazy"></section><section id="s06" data-n="06 AI综合分析"><img src="img/s06.jpg" alt="06 AI综合分析" loading="lazy"></section><section id="s07" data-n="07 风和水的原理" class="heat"><img src="img/heat_base.jpg" alt="07 风和水的原理"><canvas id="heatcv"></canvas><img class="top" src="img/heat_top.webp" alt=""></section><section id="s08" data-n="08 山洞原理用在家里"><img src="img/s08.jpg" alt="08 山洞原理用在家里" loading="lazy"></section><section id="s09" data-n="09 PART03 引言"><img src="img/s09.jpg" alt="09 PART03 引言"><div class="cmp" id="cmp">
-  <div class="chead"><div class="cl"><em>HABITAT · AI CLIMATE</em><b>栖息地超恒气候系统</b><u></u></div>
-    <div class="cr"><div class="trk" style="--r:0"><div class="it"><em>VS · 01 / 02</em><b>传统五恒系统</b></div><div class="it"><em>VS · 02 / 02</em><b>中央空调＋新风＋地暖系统</b></div></div>
+<nav><h1>栖息地 AI 超恒<br>长图 · 审阅</h1><a href="#s01">开头 · 暖气病</a><a href="#orig">五恒 / AI 超恒 / 风和水</a><a href="#p3">PART 03 · 六种体验</a><a href="#x1">01 恒温</a><a href="#x2">02 恒湿</a><a href="#x3">03 恒氧</a><a href="#x4">04 恒洁</a><a href="#x5">05 恒静</a><a href="#x6">06 能耗 · 四季</a><a href="#p4">PART 04</a><a href="#p5">PART 05</a><a href="#end">结尾</a></nav>
+<main><section class="orig" id="orig">
+<div class="hero ix" id="s01">
+  <img src="img/hero.jpg" alt="暖气病">
+  <div class="shade"></div>
+  <button class="sym l" style="left:calc(372*var(--u));top:calc(742*var(--u))" data-i="0" aria-label="头晕乏力"><i></i><b>头晕乏力</b></button><button class="sym r" style="left:calc(470*var(--u));top:calc(896*var(--u))" data-i="1" aria-label="嗓子干"><i></i><b>嗓子干</b></button><button class="sym l" style="left:calc(424*var(--u));top:calc(978*var(--u))" data-i="2" aria-label="咽喉痛"><i></i><b>咽喉痛</b></button><button class="sym l" style="left:calc(300*var(--u));top:calc(1092*var(--u))" data-i="3" aria-label="血压浮动"><i></i><b>血压浮动</b></button><button class="sym r" style="left:calc(704*var(--u));top:calc(1214*var(--u))" data-i="4" aria-label="皮肤干痒"><i></i><b>皮肤干痒</b></button>
+  <button class="tg glass" style="left:calc(72*var(--u));top:calc(1432*var(--u))" data-off="点击查看症状" data-on="收起症状"><i></i><b>点击查看症状</b></button>
+</div>
+<img class="tile" src="img/o0.webp" style="top:calc(1616*var(--u));height:calc(2384*var(--u))" alt="" loading="eager"><img class="tile" src="img/o1.webp" style="top:calc(4000*var(--u));height:calc(2400*var(--u))" alt="" loading="lazy"><img class="tile" src="img/o2.webp" style="top:calc(6400*var(--u));height:calc(2400*var(--u))" alt="" loading="lazy"><img class="tile" src="img/o3.webp" style="top:calc(8800*var(--u));height:calc(2400*var(--u))" alt="" loading="lazy"><img class="tile" src="img/o4.webp" style="top:calc(11200*var(--u));height:calc(2400*var(--u))" alt="" loading="lazy"><img class="tile" src="img/o5.webp" style="top:calc(13600*var(--u));height:calc(2842*var(--u))" alt="" loading="lazy">
+<p class="t" style="left:calc(368.7*var(--u));top:calc(3243.9*var(--u));font-size:calc(25.61*var(--u));line-height:1.32;text-align:center;width:calc(500.1*var(--u))"><span style="font-weight:400;color:#ffffff">冬天怕冷，为了留住热气会关窗，密闭空间也会带来空气的品质问题。</span></p><p class="t" style="left:calc(398.4*var(--u));top:calc(3175.7*var(--u));font-size:calc(54.29*var(--u));line-height:1.200;text-align:left;white-space:pre"><span style="font-weight:700;color:#ffffff">室内空气品质下降</span></p><p class="t" style="left:calc(368.7*var(--u));top:calc(2945.9*var(--u));font-size:calc(25.61*var(--u));line-height:1.32;text-align:center;width:calc(500.1*var(--u))"><span style="font-weight:400;color:#ffffff">坐在窗边，即使没漏风，身体也会向较冷的窗面散热，这种净散热叫冷辐射。</span></p><p class="t" style="left:calc(480.2*var(--u));top:calc(2877.7*var(--u));font-size:calc(54.29*var(--u));line-height:1.200;text-align:center;white-space:pre;width:calc(272*var(--u))"><span style="font-weight:700;color:#ffffff">窗边冷辐射</span></p><p class="t" style="left:calc(368.7*var(--u));top:calc(2647.9*var(--u));font-size:calc(25.61*var(--u));line-height:1.32;text-align:center;width:calc(500.1*var(--u))"><span style="font-weight:400;color:#ffffff">开空调取暖，热风吹得到的地方先暖起来，但脚底还是凉，头脚温差被拉开。</span></p><p class="t" style="left:calc(452.7*var(--u));top:calc(2579.7*var(--u));font-size:calc(54.29*var(--u));line-height:1.200;text-align:center;white-space:pre;width:calc(326*var(--u))"><span style="font-weight:700;color:#ffffff">头脚温差拉大</span></p><p class="t" style="left:calc(368.7*var(--u));top:calc(2349.9*var(--u));font-size:calc(25.61*var(--u));line-height:1.32;text-align:center;width:calc(500.1*var(--u))"><span style="font-weight:400;color:#ffffff">采暖后室温升高，但屋内的水汽没跟着增加，相对湿度下降。</span></p><p class="t" style="left:calc(452.7*var(--u));top:calc(2281.7*var(--u));font-size:calc(54.29*var(--u));line-height:1.200;text-align:center;white-space:pre;width:calc(326*var(--u))"><span style="font-weight:700;color:#ffffff">相对湿度下降</span></p><p class="t" style="left:calc(80*var(--u));top:calc(1759*var(--u));font-size:calc(78.52*var(--u));line-height:calc(79.23*var(--u));text-align:left;white-space:pre"><span style="font-weight:700;color:#ffffff">这些不适，从哪里来?</span></p><p class="t" style="left:calc(80*var(--u));top:calc(4962*var(--u));font-size:calc(78.8*var(--u));line-height:1.390;text-align:left;white-space:pre"><span style="font-weight:700;color:#408013">所以「五恒」到底是什么?</span></p><p class="t" style="left:calc(80*var(--u));top:calc(4813*var(--u));font-size:calc(36*var(--u));line-height:1.400;text-align:left;width:calc(585*var(--u))"><span style="font-weight:500;color:#2f7a49">常常听说大别墅里有「五恒」系统，能住出「四季如春」的感觉。</span></p><p class="t" style="left:calc(80*var(--u));top:calc(5120*var(--u));font-size:calc(36*var(--u));line-height:1.390;text-align:left;width:calc(620*var(--u))"><span style="font-weight:500;color:#2f7a49">五恒是指五个「恒定」的室内环境指标</span></p><p class="t" style="left:calc(158*var(--u));top:calc(6624*var(--u));font-size:calc(39.86*var(--u));line-height:1.730;text-align:center;width:calc(765*var(--u))"><span style="font-weight:500;color:#408013">让家里的 </span><span style="font-weight:700;color:#408013;font-size:calc(48*var(--u))">温度、湿度、空气、安静度
+</span><span style="font-weight:500;color:#408013">全年恒定在一个舒适的区间。</span></p><p class="t" style="left:calc(253*var(--u));top:calc(6467*var(--u));font-size:calc(22.14*var(--u));line-height:1.390;text-align:center;width:calc(576*var(--u))"><span style="font-weight:500;color:#4c911b">这一说法目前尚无国家标准，属于行业约定俗成的叫法</span></p><p class="t" style="left:calc(72*var(--u));top:calc(13091*var(--u));font-size:calc(78.8*var(--u));line-height:1.390;text-align:left;white-space:pre"><span style="font-weight:700;color:#ac845f">一套系统里
+也包含着风和水的原理</span></p><p class="t" style="left:calc(72*var(--u));top:calc(14981*var(--u));font-size:calc(78.8*var(--u));line-height:1.390;text-align:left;white-space:pre"><span style="font-weight:700;color:#535353">栖息地超恒
+把山洞的原理用在家里</span></p><p class="t" style="left:calc(72*var(--u));top:calc(6913*var(--u));font-size:calc(36*var(--u));line-height:1.400;text-align:left;width:calc(640*var(--u))"><span style="font-weight:500;color:#33402f">过去，这类系统常见于别墅项目
+往往需要将不同品牌的设备组合起来
+对安装调试和后期维护都有较高要求</span></p><p class="t" style="left:calc(77*var(--u));top:calc(13459*var(--u));font-size:calc(36*var(--u));line-height:1.400;text-align:left;width:calc(768*var(--u))"><span style="font-weight:500;color:#ac845f">夏天走进山洞，
+即使没有风吹过来，也能感觉到凉意。
+其中一个原因是，
+人体会与周围温度较低的岩壁发生辐射换热。</span></p><p class="t" style="left:calc(72*var(--u));top:calc(7566*var(--u));font-size:calc(36*var(--u));line-height:1.400;text-align:left;width:calc(403*var(--u))"><span style="font-weight:500;color:#33402f">傍晚一家人围坐吃饭
+客厅需要更多新风
+入夜后，人回到卧室
+客厅的需求又降了下来</span></p><p class="t" style="left:calc(569*var(--u));top:calc(7203*var(--u));font-size:calc(36*var(--u));line-height:1.400;text-align:right;width:calc(435*var(--u))"><span style="font-weight:500;color:#33402f">而同一个家
+对空气和温度的需求
+</span><span style="font-weight:700;color:#4c911b;font-size:calc(46*var(--u))">一天里就会变好几次</span></p><p class="t" style="left:calc(75*var(--u));top:calc(8021*var(--u));font-size:calc(36*var(--u));line-height:1.390;text-align:left;width:calc(444*var(--u))"><span style="font-weight:500;color:#4c911b">栖息地要解决的问题就是：</span></p><p class="t" style="left:calc(486*var(--u));top:calc(8021*var(--u));font-size:calc(61.2*var(--u));line-height:1.390;text-align:right;width:calc(518.5*var(--u))"><span style="font-weight:700;color:#4c911b">家里的人
+和环境一直在变
+系统怎么统一调度</span></p><p class="t" style="left:calc(72*var(--u));top:calc(8597*var(--u));font-size:calc(78.8*var(--u));line-height:1.390;text-align:left;white-space:pre"><span style="font-weight:700;color:#724c00">栖息地AI超恒
+超越传统五恒的创新体验</span></p><p class="t" style="left:calc(72*var(--u));top:calc(8963*var(--u));font-size:calc(36*var(--u));line-height:1.400;text-align:left;width:calc(735*var(--u))"><span style="font-weight:500;color:#724c00">与广为人知的传统五恒系统不同
+栖息地AI超恒气候系统不是五个恒定的参数
+而是一套维持动态平衡的</span><span style="font-weight:700;color:#724c00">全屋气候系统</span></p><p class="t" style="left:calc(127*var(--u));top:calc(11038*var(--u));font-size:calc(36*var(--u));line-height:1.400;text-align:center;white-space:pre;width:calc(828*var(--u))"><span style="font-weight:500;color:#724c00">借助AI算力综合分析
+计算外部气候、空间内部环境、人居状态等综合因素
+并借助风管、水辐射的综合作用
+在动态平衡中感受自然的健康舒适</span></p><p class="t" style="left:calc(61*var(--u));top:calc(2046*var(--u));font-size:calc(50*var(--u));line-height:1.400;text-align:center;width:calc(960*var(--u))"><span style="font-weight:700;color:#ffefcc">温度过高    ·    空气干燥    ·    通风不足</span></p><p class="t" style="left:calc(80*var(--u));top:calc(1867*var(--u));font-size:calc(41.11*var(--u));line-height:1.400;text-align:left;width:calc(882*var(--u))"><span style="font-weight:500;color:#ffffff">长时间待在供暖的房间里，这三点容易被忽略。</span></p><p class="t" style="left:calc(80*var(--u));top:calc(3671*var(--u));font-size:calc(78.52*var(--u));line-height:calc(100*var(--u));text-align:left;white-space:pre"><span style="font-weight:700;color:#ffffff">热舒适要均衡
+空气品质要达标</span></p><p class="t" style="left:calc(80*var(--u));top:calc(3603*var(--u));font-size:calc(41.11*var(--u));line-height:1.400;text-align:left;width:calc(550*var(--u))"><span style="font-weight:500;color:#ffffff">冬天在家舒服，要兼顾两件事</span></p><p class="t" style="left:calc(113.9*var(--u));top:calc(5729.5*var(--u));font-size:calc(40.54*var(--u));line-height:1.390;text-align:left;white-space:pre"><span style="font-weight:500;color:#4f4f4f">恒湿</span></p><p class="t" style="left:calc(98*var(--u));top:calc(5785.6*var(--u));font-size:calc(19.39*var(--u));line-height:1.390;text-align:center;white-space:pre;width:calc(114*var(--u))"><span style="font-weight:500;color:#4f4f4f">全年 40-60%
+不潮不干</span></p><p class="t" style="left:calc(884.9*var(--u));top:calc(5729.5*var(--u));font-size:calc(40.54*var(--u));line-height:1.390;text-align:left;white-space:pre"><span style="font-weight:500;color:#4f4f4f">恒洁</span></p><p class="t" style="left:calc(858.1*var(--u));top:calc(5785.6*var(--u));font-size:calc(19.39*var(--u));line-height:1.390;text-align:center;white-space:pre;width:calc(136*var(--u))"><span style="font-weight:500;color:#4f4f4f">持续过滤
+关窗也不闷不灰</span></p><p class="t" style="left:calc(281.9*var(--u));top:calc(6175.5*var(--u));font-size:calc(40.54*var(--u));line-height:1.390;text-align:left;white-space:pre"><span style="font-weight:500;color:#4f4f4f">恒静</span></p><p class="t" style="left:calc(255.1*var(--u));top:calc(6231.6*var(--u));font-size:calc(19.39*var(--u));line-height:1.390;text-align:center;white-space:pre;width:calc(136*var(--u))"><span style="font-weight:500;color:#4f4f4f">低噪音
+卧室听不见机器</span></p><p class="t" style="left:calc(725.9*var(--u));top:calc(6175.5*var(--u));font-size:calc(40.54*var(--u));line-height:1.390;text-align:left;white-space:pre"><span style="font-weight:500;color:#4f4f4f">恒氧</span></p><p class="t" style="left:calc(708.8*var(--u));top:calc(6231.6*var(--u));font-size:calc(19.39*var(--u));line-height:1.390;text-align:center;white-space:pre;width:calc(117*var(--u))"><span style="font-weight:500;color:#4f4f4f">24h 新风换气
+不开窗也新鲜</span></p><p class="t" style="left:calc(487.9*var(--u));top:calc(5440.5*var(--u));font-size:calc(40.54*var(--u));line-height:1.390;text-align:left;white-space:pre"><span style="font-weight:500;color:#ffffff">恒温</span></p><p class="t" style="left:calc(451.3*var(--u));top:calc(5496.6*var(--u));font-size:calc(19.39*var(--u));line-height:1.390;text-align:center;white-space:pre;width:calc(156*var(--u))"><span style="font-weight:500;color:#ffffff">全屋 20-26°C
+不吹风不忽冷忽热</span></p><p class="t" style="left:calc(79*var(--u));top:calc(164*var(--u));font-size:calc(78.52*var(--u));line-height:calc(100*var(--u));text-align:left;white-space:pre"><span style="font-weight:700;color:#ffffff">熟悉的暖气病
+也跟着来了</span></p><p class="t" style="left:calc(82*var(--u));top:calc(96*var(--u));font-size:calc(41.11*var(--u));line-height:1.400;text-align:left;width:calc(550*var(--u))"><span style="font-weight:500;color:#ffffff">寒冬来了，供暖一开</span></p><p class="t" style="left:calc(372*var(--u));top:calc(15398*var(--u));font-size:calc(36*var(--u));line-height:1.400;text-align:left;width:calc(592*var(--u))"><span style="font-weight:700;color:#535353">水</span><span style="font-weight:500;color:#535353">丨地面辐射系统负责基础的冷暖，像墙壁和地面本身就会呼吸；</span></p><p class="t" style="left:calc(372*var(--u));top:calc(15746*var(--u));font-size:calc(36*var(--u));line-height:1.400;text-align:left;width:calc(592*var(--u))"><span style="font-weight:700;color:#535353">风</span><span style="font-weight:500;color:#535353">丨全空气系统负责新风、过滤、除湿加湿与调温，风量按需分配。</span></p><p class="t" style="left:calc(117*var(--u));top:calc(15504*var(--u));font-size:calc(46*var(--u));line-height:1.400;text-align:left;width:calc(42*var(--u));word-break:break-all"><span style="font-weight:700;color:#535353">风水协同·智能调节</span></p><p class="t" style="left:calc(372*var(--u));top:calc(16094*var(--u));font-size:calc(36*var(--u));line-height:1.400;text-align:left;width:calc(592*var(--u))"><span style="font-weight:700;color:#535353">AI</span><span style="font-weight:500;color:#535353">丨风和水的配比不是固定的——AI 会根据天气、季节、家里的人数，实时寻找舒适与能耗的最佳平衡。</span></p><p class="t" style="left:calc(252*var(--u));top:calc(12741*var(--u));font-size:calc(22.14*var(--u));line-height:1.390;text-align:center;width:calc(576*var(--u))"><span style="font-weight:500;color:#724c00">与传统五恒相比，舒适度、安装便利与能耗同时被改善</span></p><p class="t" style="left:calc(396.2*var(--u));top:calc(12533.3*var(--u));font-size:calc(35.97*var(--u));line-height:1.32;text-align:left;white-space:pre"><span style="font-weight:700;color:#ffffff">室内气候动态平衡</span></p><p class="t" style="left:calc(447*var(--u));top:calc(11994*var(--u));font-size:calc(35.97*var(--u));line-height:1.32;text-align:left;white-space:pre"><span style="font-weight:700;color:#ffffff">AI</span><span style="font-weight:700;color:#ffffff;letter-spacing:-0.12em"> </span><span style="font-weight:700;color:#ffffff">综合分析</span></p><p class="t" style="left:calc(764.9*var(--u));top:calc(11551.9*var(--u));font-size:calc(19.07*var(--u));line-height:1.390;text-align:center;white-space:pre;width:calc(77*var(--u))"><span style="font-weight:500;color:#724c00">人居状态</span></p><p class="t" style="left:calc(237.9*var(--u));top:calc(11551.9*var(--u));font-size:calc(19.07*var(--u));line-height:1.390;text-align:center;white-space:pre;width:calc(77*var(--u))"><span style="font-weight:500;color:#724c00">室外天气</span></p><p class="t" style="left:calc(501.9*var(--u));top:calc(11551.9*var(--u));font-size:calc(19.07*var(--u));line-height:1.390;text-align:center;white-space:pre;width:calc(77*var(--u))"><span style="font-weight:500;color:#724c00">室内环境</span></p><p class="t" style="left:calc(182.5*var(--u));top:calc(12248.5*var(--u));font-size:calc(35.97*var(--u));line-height:1.32;text-align:left;white-space:pre"><span style="font-weight:500;color:#724c00">风管送风</span></p><p class="t" style="left:calc(736.4*var(--u));top:calc(12248.5*var(--u));font-size:calc(35.97*var(--u));line-height:1.32;text-align:left;white-space:pre"><span style="font-weight:500;color:#724c00">地暖水辐射</span></p><p class="t" style="left:calc(93*var(--u));top:calc(14254*var(--u));font-size:calc(35.97*var(--u));line-height:1.32;text-align:center;width:calc(239*var(--u))"><span style="font-weight:500;color:#724c00;letter-spacing:0.2em">对流散热</span></p><p class="t" style="left:calc(121*var(--u));top:calc(14287*var(--u));font-size:calc(88.83*var(--u));line-height:1.32;text-align:left;white-space:pre"><span style="font-weight:700;color:#724c00">27%</span></p><p class="t" style="left:calc(742*var(--u));top:calc(13896*var(--u));font-size:calc(35.97*var(--u));line-height:1.32;text-align:center;width:calc(239*var(--u))"><span style="font-weight:500;color:#724c00;letter-spacing:0.2em">辐射散热</span></p><p class="t" style="left:calc(770*var(--u));top:calc(13929*var(--u));font-size:calc(88.83*var(--u));line-height:1.32;text-align:left;white-space:pre"><span style="font-weight:700;color:#724c00">48%</span></p><p class="t" style="left:calc(738*var(--u));top:calc(14621*var(--u));font-size:calc(35.97*var(--u));line-height:1.32;text-align:left;white-space:pre"><span style="font-weight:500;color:#724c00">呼吸与皮肤蒸发</span></p><p class="t" style="left:calc(770*var(--u));top:calc(14654*var(--u));font-size:calc(88.83*var(--u));line-height:1.32;text-align:left;white-space:pre"><span style="font-weight:700;color:#724c00">28%</span></p>
+<canvas id="bodycv" style="top:calc(13560*var(--u));height:calc(1300*var(--u))"></canvas>
+<img class="cave" src="img/cave.webp" style="top:calc(16442*var(--u))" alt="AI超恒气候系统拆解" loading="lazy">
+</section><section class="part p3" id="p3">
+  <h2>六种超越传统五恒的体验<br>在家里怎么感受到？</h2>
+  <p class="intro">栖息地 AI 超恒气候系统不仅在参数上超越传统五恒，更带来前所未有的舒适体验。</p>
+  <div class="cmp glasscard" id="cmp">
+  <div class="chead"><div class="cl"><b>栖息地超恒气候系统</b><u></u></div>
+    <div class="cr"><div class="trk" style="--r:0"><div class="it"><em>对比 1 / 2</em><b>传统五恒系统</b></div><div class="it"><em>对比 2 / 2</em><b>中央空调＋新风＋地暖系统</b></div></div>
       <div class="sw"><button data-d="0" class="on" aria-label="传统五恒"></button><button data-d="1" aria-label="中央空调+新风+地暖"></button></div></div></div>
   <div class="crow" style="--r:0"><div class="cl"><i>01</i><b>一套顶 5 台，共脑思考</b><span>中央算力统管「风·水·智能」联动，四大模块协同；HClaw 环境智能体统一调度，末端直连智能，消除功能孤岛。</span></div><div class="cr"><div class="trk"><div class="it"><b>子系统独立控制</b><span>辐射、新风、除湿多为分体设定，缺少统一算力；联动与自动校正能力有限，季节变化需人工调整。</span></div><div class="it"><b>设备不协作</b><span>「中央空调＋新风＋地暖」单兵作战，不互通感应数据，无法自动校正综合环境体感。</span></div></div></div></div><div class="crow" style="--r:1"><div class="cl"><i>02</i><b>睡眠区 0 设备，静区无动力</b><span>卧室等静区不布置风机，赫姆霍兹消音腔消除设备噪声传导；辐射＋微风流通，不靠强风吹出冷热。</span></div><div class="cr"><div class="trk"><div class="it"><b>噪音中等</b><span>35dB 足以影响睡眠。</span></div><div class="it"><b>噪音大</b><span>50dB 干扰注意力。</span></div></div></div></div><div class="crow" style="--r:2"><div class="cl"><i>03</i><b>不占吊顶高度，不穿梁打洞</b><span>高速地送风＋标准化节点，省吊顶、免穿梁打洞、设备隐形收纳。</span></div><div class="cr"><div class="trk"><div class="it"><b>依赖吊顶与埋墙</b><span>毛细管 / 顶棚辐射需大面积吊顶或墙面施工，节点多，对工人技能依赖度高。</span></div><div class="it"><b>牺牲层高</b><span>占用 25–30cm 层高。</span></div></div></div></div><div class="crow" style="--r:3"><div class="cl"><i>04</i><b>模拟自然风，恒温更稳定</b><span>≤0.5°C 水平 / 垂直温差</span></div><div class="cr"><div class="trk"><div class="it"><b>均匀但响应慢</b><span>辐射惯性大，升降温滞后；夏季制冷能力偏弱，过渡季易忽冷忽热。</span></div><div class="it"><b>温度落差大</b><span>靠强风对流调节，不同位置温差明显，风感强、易有空调病。</span></div></div></div></div><div class="crow" style="--r:4"><div class="cl"><i>05</i><b>南方北方，湿度刚好</b><span>全天自动控湿，稳定湿度于 40–60% 黄金区间；240 L/天除湿（≈480 瓶 500mL 矿泉水）、95 L/天加湿量。</span></div><div class="cr"><div class="trk"><div class="it"><b>湿度难控</b><span>辐射末端夏季易结露，除湿多需另配设备；梅雨季返潮与夏季湿冷难以同时兼顾。</span></div><div class="it"><b>靠移动设备补救</b><span>除湿机又吵又慢、加湿器频繁加水易发霉，且与空调制冷互相打架。</span></div></div></div></div><div class="crow" style="--r:5"><div class="cl"><i>06</i><b>强大净化力，N95 级过滤</b><span>PM2.5 ≤ 12 μg/m³；AirHalo 集成滤芯「过滤＋消杀＋活性炭除味」一体，过滤效率 / 抑菌率 99%。</span></div><div class="cr"><div class="trk"><div class="it"><b>空气净化力有限</b><span>PM2.5 ≤ 25 μg/m³</span></div><div class="it"><b>净化与通风分离</b><span>独立净化器只循环室内空气，关窗后 CO₂ 累积；多为单级过滤，除味消杀需另配设备。</span></div></div></div></div><div class="crow" style="--r:6"><div class="cl"><i>07</i><b>风力进阶，换气次数更多</b><span>新风 1.5 次＋回风 3.5 次/h（全屋可达 5 次/h）；智能分风箱最大风量 1200 m³/h，CO₂ 稳定 600–800 ppm（室内 6 人设计值）。</span></div><div class="cr"><div class="trk"><div class="it"><b>换气次数仅 1 次/h</b></div><div class="it"><b>换气次数仅 1 次/h</b></div></div></div></div><div class="crow" style="--r:7"><div class="cl"><i>08</i><b>智能分风，人多氧多</b><span>每个房间配空气传感器，电动风阀按人数与 CO₂ 自动调节；无人自动关小、人多自动开大，让新风先到人所在的地方。</span></div><div class="cr"><div class="trk"><div class="it"><b>定值出风不可调</b></div><div class="it"><b>定值出风不可调</b></div></div></div></div><div class="crow" style="--r:8"><div class="cl"><i>09</i><b>更省电节能</b><span>较传统「中央空调＋新风＋地暖」组合约节能 20%。</span></div><div class="cr"><div class="trk"><div class="it"><b>电费偏高</b><span>千元级电费 / 月（同等面积参考）。</span></div><div class="it"><b>电费偏高</b><span>千元级电费 / 月（同等面积参考）。</span></div></div></div></div><div class="crow" style="--r:9"><div class="cl"><i>10</i><b>系统化交付，一体式售后</b><span>标准化系统交付，栖息地一体式售后。</span></div><div class="cr"><div class="trk"><div class="it"><b>揽机式集成</b><span>多品牌设备拼凑，责任边界模糊；后期维护需多方协调，控制逻辑多为出厂预设、买定离手。</span></div><div class="it"><b>售后分散</b><span>空调、新风、地暖分属不同售后，滤网与保养各管各的，场景联动需自行配置。</span></div></div></div></div>
   <p class="chint"><span class="l">‹ 向左滑动查看</span><span class="r">向右滑动返回 ›</span></p>
-</div></section><section id="s10" data-n="10 体验01 恒温"><img src="img/s10.jpg" alt="10 体验01 恒温" loading="lazy"></section><section id="s11" data-n="11 体验02 恒湿"><img src="img/s11.jpg" alt="11 体验02 恒湿" loading="lazy"></section><section id="s12" data-n="12 体验03 恒氧"><img src="img/s12.jpg" alt="12 体验03 恒氧" loading="lazy"></section><section id="s13" data-n="13 体验04 恒洁"><img src="img/s13.jpg" alt="13 体验04 恒洁" loading="lazy"></section><section id="s14" data-n="14 体验05 恒静"><img src="img/s14.jpg" alt="14 体验05 恒静" loading="lazy"></section><section id="s15" data-n="15 体验06 能耗"><img src="img/s15.jpg" alt="15 体验06 能耗">
-<div class="seasons" id="seasons">
-  <div class="bars"><i data-i="0"><u></u></i><i data-i="1"><u></u></i><i data-i="2"><u></u></i><i data-i="3"><u></u></i></div>
-  <div class="strips"><button class="strip on" data-i="0" aria-label="春"><div class="pan" style="--c:0.125"></div><span class="v">春</span><span class="lab"><em>SPRING</em><b>春</b></span></button><button class="strip" data-i="1" aria-label="夏"><div class="pan" style="--c:0.375"></div><span class="v">夏</span><span class="lab"><em>SUMMER</em><b>夏</b></span></button><button class="strip" data-i="2" aria-label="秋"><div class="pan" style="--c:0.625"></div><span class="v">秋</span><span class="lab"><em>AUTUMN</em><b>秋</b></span></button><button class="strip" data-i="3" aria-label="冬"><div class="pan" style="--c:0.875"></div><span class="v">冬</span><span class="lab"><em>WINTER</em><b>冬</b></span></button></div>
-  <div class="cards"><article class="card on" data-i="0"><p class="eb">01 · SPRING</p><h3><b>春</b><span>节能通风 · 节能调湿</span></h3><p class="tx">小七监测到室外温度适宜，则自动开启节能通风或节能调湿模式，能用自然能量就不额外耗能。</p></article><article class="card" data-i="1"><p class="eb">02 · SUMMER</p><h3><b>夏</b><span>风为主 · 水为辅</span></h3><p class="tx">需要快速降温，小七则将环境系统智能调节为风为主水为辅的运行模式，并通过智能算法找到确保舒适与能效的最佳风温、水温搭配，避免过度降水温、风温带来的能效浪费。</p></article><article class="card" data-i="2"><p class="eb">03 · AUTUMN</p><h3><b>秋</b><span>以风制热</span></h3><p class="tx">室外温度频繁变化，小七环境系统智能调节为通过风制热，避免地暖不断启停造成额外能耗。</p></article><article class="card" data-i="3"><p class="eb">04 · WINTER</p><h3><b>冬</b><span>水为主 · 风为辅</span></h3><p class="tx">水温制热确保温度舒适稳定，小七将环境系统智能调节为水为主风为辅的运行模式，通过智能算法找到确保舒适与能效的最佳水温、风温搭配，避免过度降水温、风温带来的能效浪费。</p></article></div>
-  <p class="hint">左右滑动 · 或轻点画面切换季节</p>
-</div></section><section id="s16" data-n="16 PART04"><img src="img/s16.jpg" alt="16 PART04" loading="lazy"></section><section id="s17" data-n="17 PART05"><img src="img/s17.jpg" alt="17 PART05" loading="lazy"></section><section id="s18" data-n="18 结尾"><img src="img/s18.jpg" alt="18 结尾" loading="lazy"></section></main>
-<script>
+</div>
+  <section class="xp" id="x1" data-mode="warm">
+  <header class="xh"><p class="eyebrow"><em>01</em>不止恒温，</p><h3>更是全屋温度均匀</h3><p class="lead">冬天在客厅看书，最容易感觉到温差的地方，往往就在窗边和脚下。</p></header>
+  <figure class="ph ix" style="height:calc(1320*var(--u))"><img src="img/x1.jpg" alt="恒温" loading="lazy"><div class="fx warm"></div>
+    <button class="tg glass" style="left:calc(72*var(--u));top:calc(1135*var(--u))" data-off="点击开启恒温" data-on="已开启恒温"><i></i><b>点击开启恒温</b></button></figure>
+  <div class="data g2"><p class="dh">开启恒温后，查看数据</p><div class="dc glasscard"><p class="lab">温差</p><p class="val"><b class="v">≤0.5</b><small>°C</small></p><p class="note">水平 / 垂直（间距 1.5 米测量）</p></div><div class="dc glasscard"><p class="lab">风量</p><p class="val"><b class="v">3-4</b><small>倍</small></p><p class="note">相较传统新风</p></div></div>
+  <p class="body">AI 超恒全屋气候系统搭载先进的稳态温控算法，能够实时监测并响应室内外温度的微小变化。结合智能算法，外界气候、室内环境综合计算，因人、因时、因地制宜，达到动态趋稳，告别传统风机冷热不均匀、头部与脚部垂直温差过大的体验。</p>
+</section><section class="xp" id="x2" data-mode="vapor">
+  <header class="xh"><p class="eyebrow"><em>02</em>不止恒湿，</p><h3>更是除湿不降温的<br>舒适体验</h3><p class="lead">冬天采暖后空气偏干，到了回南天、梅雨季又常觉得潮。</p></header>
+  <figure class="ph ix" style="height:calc(724*var(--u))"><img src="img/x2.jpg" alt="恒湿" loading="lazy"><div class="fx mist"><i></i><i></i></div>
+    <button class="tg glass" style="left:calc(72*var(--u));top:calc(608*var(--u))" data-off="点击开启恒湿" data-on="已开启恒湿"><i></i><b>点击开启恒湿</b></button></figure>
+  <div class="data g2"><p class="dh">开启恒湿后，查看数据</p><div class="dc glasscard"><p class="lab">除湿量</p><p class="val"><b class="v" data-to="240">240</b><small>L/天</small></p><p class="note">约 480 瓶 500mL 矿泉水</p></div><div class="dc glasscard"><p class="lab">加湿量</p><p class="val"><b class="v" data-to="95">95</b><small>L/天</small></p><p class="note">AquaHalo 抑菌尼龙湿膜</p></div></div>
+  <p class="body">系统按需加湿或除湿，加湿风量是传统加湿的 2 倍，全年稳定 40–60% 舒适湿度；借助三管制等温除湿技术，回南天 / 梅雨季除湿不降温，确保本就舒适的体感温度不会因为除湿 / 加湿而被迫降低。</p>
+</section><section class="xp" id="x3" data-mode="o2">
+  <header class="xh"><p class="eyebrow"><em>03</em>不止恒氧，</p><h3>更是公园级鲜氧<br>人到哪新鲜氧气追到哪</h3><p class="lead">周末家人见面聚在一起，在客厅聚餐。</p></header>
+  <figure class="ph ix" style="height:calc(1120*var(--u))"><img src="img/x3.jpg" alt="恒氧" loading="lazy"><div class="fx o2"><span style="left:14%;top:30%;--s:1.2;--d:0s">O₂</span><span style="left:30%;top:52%;--s:0.8;--d:0.4s">O₂</span><span style="left:52%;top:26%;--s:1;--d:0.2s">O₂</span><span style="left:70%;top:46%;--s:1.3;--d:0.7s">O₂</span><span style="left:84%;top:24%;--s:0.7;--d:0.5s">O₂</span><span style="left:44%;top:68%;--s:0.9;--d:0.9s">O₂</span><span style="left:62%;top:72%;--s:0.75;--d:0.3s">O₂</span><span style="left:22%;top:74%;--s:1;--d:0.6s">O₂</span><span style="left:88%;top:62%;--s:0.9;--d:0.8s">O₂</span></div>
+    <button class="tg glass" style="left:calc(72*var(--u));top:calc(963*var(--u))" data-off="点击开启恒氧" data-on="已开启恒氧"><i></i><b>点击开启恒氧</b></button></figure>
+  <div class="data g3"><p class="dh">开启恒氧后，查看数据</p><div class="dc glasscard"><p class="lab">室内 CO₂ 浓度</p><p class="val"><b class="v">600-800</b><small>ppm</small></p></div><div class="dc glasscard"><p class="lab">智能分风箱最大风量</p><p class="val"><b class="v" data-to="1200">1200</b><small>m³/h</small></p></div><div class="dc glasscard"><p class="lab">新风 + 回风循环</p><p class="val"><b class="v">1.5+3.5</b><small>次/h</small></p></div></div>
+  <p class="body">每个房间配空气传感器，电动风阀按人数与 CO₂ 自动调节。人多 CO₂ 多的房间风量大，确保空气新鲜；人少 CO₂ 少的房间风量小，确保能源无浪费。</p>
+</section><section class="xp" id="x4" data-mode="odor">
+  <header class="xh"><p class="eyebrow"><em>04</em>不止恒洁，</p><h3>更是告别灰尘<br>给全家 N95 级别空气保护</h3><p class="lead">冬天窗户关得久，养宠异味散得慢。想开窗透透气，又怕冷风和灰尘一起进来。</p></header>
+  <figure class="ph ix" style="height:calc(744*var(--u))"><img src="img/x4.jpg" alt="恒洁" loading="lazy"><div class="fx odor"><svg viewBox="0 0 1080 744" preserveAspectRatio="none"><g style="--d:0s" transform="translate(380 420)"><path d="M0 0c-18 -28 18 -50 0 -78s18 -50 0 -78"/><path d="M26 10c-12 -20 12 -36 0 -56s12 -36 0 -56"/><path d="M-26 14c-10 -18 10 -32 0 -50s10 -32 0 -50"/></g><g style="--d:0.8s" transform="translate(560 360)"><path d="M0 0c-18 -28 18 -50 0 -78s18 -50 0 -78"/><path d="M26 10c-12 -20 12 -36 0 -56s12 -36 0 -56"/><path d="M-26 14c-10 -18 10 -32 0 -50s10 -32 0 -50"/></g><g style="--d:1.6s" transform="translate(720 430)"><path d="M0 0c-18 -28 18 -50 0 -78s18 -50 0 -78"/><path d="M26 10c-12 -20 12 -36 0 -56s12 -36 0 -56"/><path d="M-26 14c-10 -18 10 -32 0 -50s10 -32 0 -50"/></g><g style="--d:1.2s" transform="translate(230 330)"><path d="M0 0c-18 -28 18 -50 0 -78s18 -50 0 -78"/><path d="M26 10c-12 -20 12 -36 0 -56s12 -36 0 -56"/><path d="M-26 14c-10 -18 10 -32 0 -50s10 -32 0 -50"/></g><g style="--d:0.4s" transform="translate(850 330)"><path d="M0 0c-18 -28 18 -50 0 -78s18 -50 0 -78"/><path d="M26 10c-12 -20 12 -36 0 -56s12 -36 0 -56"/><path d="M-26 14c-10 -18 10 -32 0 -50s10 -32 0 -50"/></g></svg></div>
+    <button class="tg glass" style="left:calc(72*var(--u));top:calc(610*var(--u))" data-off="点击开启恒洁" data-on="已开启恒洁"><i></i><b>点击开启恒洁</b></button></figure>
+  <div class="data g2"><p class="dh">开启恒洁后，查看数据</p><div class="dc glasscard"><p class="lab">PM2.5</p><p class="val"><b class="v">≤12</b><small>μg/m³</small></p></div><div class="dc glasscard"><p class="lab">PM10</p><p class="val"><b class="v">≤30</b><small>μg/m³</small></p></div></div>
+  <p class="body">AirHalo 集成滤芯集成过滤、消杀、除异味，把颗粒物挡在室外，实验室工况下过滤效率 99%、抑菌率 99%；并且不锈钢新风滤网可以取出来冲洗晾干，重复使用。</p>
+</section><section class="xp" id="x5" data-mode="quiet">
+  <header class="xh"><p class="eyebrow"><em>05</em>不止恒静，</p><h3>更是让设备噪音<br>完全退场</h3><p class="lead">夜深以后，设备运转的声音更容易被察觉。</p></header>
+  <figure class="ph ix" style="height:calc(960*var(--u))"><img src="img/x5.jpg" alt="恒静" loading="lazy"><div class="fx wave"><i style="--h:0.42;--d:0.93s"></i><i style="--h:0.66;--d:0.65s"></i><i style="--h:0.29;--d:0.79s"></i><i style="--h:0.36;--d:0.56s"></i><i style="--h:0.81;--d:0.37s"></i><i style="--h:0.76;--d:0.60s"></i><i style="--h:0.35;--d:0.76s"></i><i style="--h:0.34;--d:1.15s"></i><i style="--h:0.88;--d:0.98s"></i><i style="--h:0.60;--d:0.08s"></i><i style="--h:0.49;--d:0.77s"></i><i style="--h:0.79;--d:0.11s"></i><i style="--h:0.75;--d:0.75s"></i><i style="--h:1.00;--d:1.02s"></i><i style="--h:0.33;--d:0.84s"></i><i style="--h:0.83;--d:0.14s"></i><i style="--h:0.60;--d:0.51s"></i><i style="--h:0.44;--d:0.23s"></i><i style="--h:0.62;--d:0.79s"></i><i style="--h:0.27;--d:0.85s"></i><i style="--h:0.34;--d:0.88s"></i><i style="--h:0.33;--d:0.43s"></i><i style="--h:0.77;--d:0.72s"></i><i style="--h:0.78;--d:0.25s"></i><i style="--h:0.43;--d:1.12s"></i><i style="--h:0.48;--d:1.13s"></i><i style="--h:0.83;--d:0.04s"></i><i style="--h:0.54;--d:0.68s"></i><i style="--h:0.51;--d:0.86s"></i><i style="--h:0.96;--d:0.28s"></i><i style="--h:0.66;--d:0.04s"></i><i style="--h:0.65;--d:0.00s"></i><i style="--h:0.71;--d:0.85s"></i><i style="--h:0.28;--d:0.01s"></i><i style="--h:0.55;--d:0.46s"></i><i style="--h:0.84;--d:0.96s"></i><i style="--h:0.74;--d:0.06s"></i><i style="--h:0.92;--d:0.85s"></i><i style="--h:0.48;--d:0.52s"></i><i style="--h:0.61;--d:0.47s"></i><i style="--h:0.43;--d:0.58s"></i><i style="--h:0.39;--d:0.42s"></i><i style="--h:0.32;--d:1.03s"></i><i style="--h:0.40;--d:0.80s"></i><i style="--h:0.37;--d:0.47s"></i><i style="--h:0.58;--d:0.14s"></i><i style="--h:0.56;--d:0.61s"></i><i style="--h:0.82;--d:1.20s"></i><em>0 dB</em></div>
+    <button class="tg glass" style="left:calc(72*var(--u));top:calc(806*var(--u))" data-off="点击开启恒静" data-on="已开启恒静"><i></i><b>点击开启恒静</b></button></figure>
+  <div class="data g1"><p class="dh">开启恒静后，查看数据</p><div class="dc glasscard"><p class="lab">静区噪音干扰</p><p class="val"><b class="v">0</b><small>dB</small></p><p class="note">静区无设备，0 噪音干扰</p></div></div>
+  <p class="body">栖息地把风机集中布置在设备区，卧室这样的静区不布置风机、没有动力设备，睡眠零额外噪音干扰。</p>
+</section>
+  <section class="xp energy" id="x6">
+  <header class="xh"><p class="eyebrow"><em>06</em>能耗无忧：</p><h3>省着用，不如用着省</h3>
+  <p class="lead">栖息地 AI 超恒气候系统借助智能算法，对应不同季节、生活场景、居住需求找到舒适与能耗的最佳平衡。</p></header>
+  <div class="data g1 on"><div class="dc glasscard"><p class="lab">相同工况下 · 节能</p><p class="val"><b class="v" data-to="20">20</b><small>%</small></p><p class="note">比传统「中央空调 + 新风 + 地暖」组合</p></div></div>
+  <div class="sea" id="sea">
+    <div class="tabs"><button data-i="0" class="on"><b>春</b><u><i></i></u></button><button data-i="1" class=""><b>夏</b><u><i></i></u></button><button data-i="2" class=""><b>秋</b><u><i></i></u></button><button data-i="3" class=""><b>冬</b><u><i></i></u></button></div>
+    <div class="stage"><div class="pano" style="width:calc(2533*var(--u));height:calc(1100*var(--u))"></div><div class="focus" style="width:calc(633.25*var(--u))"></div>
+      <div class="track"><article class="slide" data-i="0"><div class="win"><p class="sn">春</p><p class="mode glass">节能通风 · 节能调湿</p></div><div class="stx"><p>小七监测到室外温度适宜，则自动开启节能通风或节能调湿模式，能用自然能量就不额外耗能。</p></div></article><article class="slide" data-i="1"><div class="win"><p class="sn">夏</p><p class="mode glass">风为主 · 水为辅</p></div><div class="stx"><p>需要快速降温，小七则将环境系统智能调节为风为主水为辅的运行模式，并通过智能算法找到确保舒适与能效的最佳风温、水温搭配，避免过度降水温、风温带来的能效浪费。</p></div></article><article class="slide" data-i="2"><div class="win"><p class="sn">秋</p><p class="mode glass">以风制热</p></div><div class="stx"><p>室外温度频繁变化，小七环境系统智能调节为通过风制热，避免地暖不断启停造成额外能耗。</p></div></article><article class="slide" data-i="3"><div class="win"><p class="sn">冬</p><p class="mode glass">水为主 · 风为辅</p></div><div class="stx"><p>水温制热确保温度舒适稳定，小七将环境系统智能调节为水为主风为辅的运行模式，通过智能算法找到确保舒适与能效的最佳水温、风温搭配，避免过度降水温、风温带来的能效浪费。</p></div></article></div></div>
+    <p class="hint">‹ 左右滑动查看小七如何调节 ›</p>
+  </div>
+</section>
+</section><section class="part p4" id="p4">
+  <h2>栖息地如何把<br>别墅级体验搬进千家万户</h2>
+  <p class="intro">AI 超恒气候系统根据中国家庭房型特点进行正向研发及一体化设计，从平层到别墅，可根据户型和面积配置。</p>
+  <p class="sub"><b>3</b>大优点打破限制</p>
+  <div class="adv a1"><p class="an">01</p><h4>一台集成 6 大功能模块的超级室内机</h4>
+    <ul class="chips"><li class="glass">环境控制开关</li><li class="glass">新风过滤及杀菌</li><li class="glass">变风量调节</li><li class="glass">除湿</li><li class="glass">加湿</li><li class="glass">地暖热水 / 风盘冷水</li></ul>
+    <img src="img/p4_unit.jpg" alt="超级室内机" loading="lazy"></div>
+  <div class="adv2">
+    <div class="adv glasscard"><img src="img/p4_floor.jpg" alt="地面作业" loading="lazy"><p class="an">02</p><h4>一次避免穿梁打洞的<br>地面作业</h4></div>
+    <div class="adv glasscard"><img src="img/p4_cabinet.jpg" alt="收纳一体化" loading="lazy"><p class="an">03</p><h4>一套维修便利的<br>收纳一体化设备</h4></div>
+  </div>
+</section><section class="part p5" id="p5">
+  <h2>从科技住宅<br>到日常住的家</h2>
+  <div class="data g2 on">
+    <div class="dc glasscard"><p class="lab">科技住宅实践积累</p><p class="val"><small>约</small><b class="v" data-to="20">20</b><small>年</small></p><p class="note">中国五恒系统鼻祖 · 当代置业</p></div>
+    <div class="dc glasscard"><p class="lab">使用经验</p><p class="val"><small>近</small><b class="v" data-to="20">20</b><small>万户</small></p><p class="note">来自真实家庭的长期反馈</p></div>
+  </div>
+  <p class="intro">这套系统背后，是基于中国五恒系统鼻祖当代置业约 20 年的科技住宅实践积累，以及近 20 万户的使用经验。</p>
+  <p class="intro">栖息地 AI 超恒气候系统获得了由国际 WELL 建筑研究院（IWBI）授予的 <b>Works with WELL</b> 标识。</p>
+  <img class="cert" src="img/p5_well.jpg" alt="Works with WELL" loading="lazy">
+</section><section class="part end" id="end">
+  <p class="intro">天气在变，家里的需求也在变。<br>冷暖、干湿和风量都交给系统自动调。</p>
+  <h2>风 · 水 · 智能三维协同<br>超越五恒的革新性体验</h2>
+  <div class="endph" style="height:calc(1072*var(--u))"><img src="img/end.jpg" alt="让家自带好气候" loading="lazy"><p>栖息地 AI 超恒气候系统<br><b>让家自带好气候</b></p></div>
+</section></main>
+<script>// 数字滚动
+function countUp(sec){ sec.querySelectorAll('.v[data-to]').forEach(el=>{ if(el.dataset.done) return; el.dataset.done=1;
+  const to=+el.dataset.to, t0=performance.now(), D=1100;
+  (function f(now){ const k=Math.min(1,(now-t0)/D), e=1-Math.pow(1-k,3); el.textContent=Math.round(to*e); if(k<1) requestAnimationFrame(f); })(t0); }); }
+
+// 开关：开头症状 + 五个体验
+document.querySelectorAll('.ix').forEach(ix=>{
+  const tg=ix.querySelector('.tg'), b=tg.querySelector('b');
+  const sec=ix.closest('.xp'), data=sec&&sec.querySelector('.data');
+  const syms=[...ix.querySelectorAll('.sym')];
+  const sync=()=>{ const on=ix.classList.contains('on'); b.textContent=on?tg.dataset.on:tg.dataset.off;
+    if(data){ data.classList.toggle('on',on); if(on) countUp(data); } };
+  tg.addEventListener('click',()=>{ ix.classList.toggle('on'); ix.classList.add('touched'); const on=ix.classList.contains('on');
+    syms.forEach((s,i)=>setTimeout(()=>s.classList.toggle('on',on),on?i*150:0)); sync(); });
+  syms.forEach(s=>s.addEventListener('click',()=>{ ix.classList.add('touched'); s.classList.toggle('on');
+    ix.classList.toggle('on',syms.some(x=>x.classList.contains('on'))); sync(); }));
+});
+// 一直显示的数据卡进入视口时滚动数字
+(()=>{ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ countUp(e.target); io.unobserve(e.target); } }),{threshold:.4});
+  document.querySelectorAll('.data.on').forEach(d=>io.observe(d)); })();
+
+// 对比表
 (()=>{const c=document.getElementById('cmp'); if(!c) return; const dots=[...c.querySelectorAll('.sw button')];
  const set=i=>{ c.classList.toggle('s1',i===1); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); };
  dots.forEach(d=>d.addEventListener('click',()=>set(+d.dataset.d)));
@@ -98,47 +360,49 @@ nav a.on{background:rgba(255,255,255,.6);color:#2B2119}
  c.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.2) set(dx<0?1:0);},{passive:true});
  let nudged=false; new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!nudged){ nudged=true; setTimeout(()=>{ if(!c.classList.contains('s1')){ c.classList.add('nudge'); setTimeout(()=>c.classList.remove('nudge'),1500);} },700);} }),{threshold:.3}).observe(c);
 })();
-(()=>{const root=document.getElementById('seasons'); if(!root) return;
- const strips=[...root.querySelectorAll('.strip')], cards=[...root.querySelectorAll('.card')], bars=[...root.querySelectorAll('.bars i')];
- const DUR=5000; let cur=0, timer=null, visible=false;
- function go(i,manual){ i=(i+4)%4; const prev=cur; cur=i;
-   strips.forEach((s,k)=>s.classList.toggle('on',k===i));
-   cards.forEach((c,k)=>{ c.classList.toggle('on',k===i); c.classList.toggle('left',k!==i&&(k<i)); });
-   bars.forEach((b,k)=>{ b.classList.remove('run'); b.classList.toggle('done',k<i); void b.offsetWidth; });
-   bars[i].classList.add('run'); schedule(); }
- function schedule(){ clearTimeout(timer); if(visible) timer=setTimeout(()=>go(cur+1),DUR); }
- root.style.setProperty('--dur',DUR/1000+'s');
- strips.forEach(s=>s.addEventListener('click',()=>go(+s.dataset.i,true)));
- bars.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i,true)));
- let sx=0,sy=0; root.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
- root.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy; if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)) go(cur+(dx<0?1:-1),true);},{passive:true});
- new IntersectionObserver(es=>es.forEach(e=>{ visible=e.isIntersecting; root.classList.toggle('paused',!visible); if(visible){ go(cur); } else clearTimeout(timer); }),{threshold:.35}).observe(root);
- go(0);
+
+// 四季：整屏滑动 + 全景跟随平移
+(()=>{const root=document.getElementById('sea'); if(!root) return;
+ const track=root.querySelector('.track'), pano=root.querySelector('.pano'), focus=root.querySelector('.focus'), tabs=[...root.querySelectorAll('.tabs button')], N=4, PW=2533;
+ const offs=[...Array(N)].map((_,i)=>Math.min(PW-1080,Math.max(0,(i+.5)*PW/N-540)));
+ let cur=0, auto=true, timer=null, t0=0, vis=false; const DUR=5200;
+ function onScroll(){ const w=track.clientWidth, f=track.scrollLeft/w, i=Math.max(0,Math.min(N-1,Math.floor(f))), k=f-i;
+   const o=i>=N-1?offs[N-1]:offs[i]+(offs[i+1]-offs[i])*k, unit=w/1080;
+   pano.style.transform=`translateX(${-o*unit}px)`; focus.style.transform=`translateX(${(Math.min(f,N-1)*PW/N-o)*unit}px)`;
+   const n=Math.round(f); if(n!==cur){ cur=n; mark(); } }
+ function mark(){ tabs.forEach((t,k)=>{ t.classList.toggle('on',k===cur); t.classList.toggle('done',k<cur); }); }
+ function go(i){ track.scrollTo({left:i*track.clientWidth,behavior:'smooth'}); }
+ function tick(now){ if(!auto||!vis){ return; } const p=Math.min(1,(now-t0)/DUR); tabs[cur].style.setProperty('--p',p);
+   if(p>=1){ t0=now; tabs[cur].style.setProperty('--p',0); go((cur+1)%N); } requestAnimationFrame(tick); }
+ function stopAuto(){ if(!auto) return; auto=false; tabs.forEach(t=>t.style.setProperty('--p',1)); }
+ track.addEventListener('scroll',onScroll,{passive:true});
+ track.addEventListener('touchstart',stopAuto,{passive:true}); track.addEventListener('wheel',stopAuto,{passive:true}); track.addEventListener('mousedown',stopAuto);
+ tabs.forEach(t=>t.addEventListener('click',()=>{ stopAuto(); go(+t.dataset.i); }));
+ new IntersectionObserver(es=>es.forEach(e=>{ vis=e.isIntersecting; if(vis&&auto){ t0=performance.now(); requestAnimationFrame(tick);} }),{threshold:.5}).observe(root);
+ addEventListener('resize',onScroll); onScroll(); mark();
 })();
-(()=>{const cv=document.getElementById('heatcv'); if(!cv) return; const sec=cv.parentElement; const ctx=cv.getContext('2d');
- let P=null, img=null, W=0, H=0, sc=1, run=false, last=0, t0=performance.now();
- const BX=180,BY=780,BW=1500,BH=1874, CX=BX+BW*.5, CY=BY+BH*.30;
- const cool=[[123,92,255],[154,87,232],[91,107,255],[110,130,255]], hot=[[255,106,74],[255,150,70],[255,197,106],[255,236,190]];
- function size(){ const dpr=Math.min(window.devicePixelRatio||1,2); W=Math.round(sec.clientWidth*dpr); H=Math.round(W*2060/1080); sc=W/1080; cv.width=W; cv.height=H; img=ctx.createImageData(W,H); }
- function frame(now){ if(!run) return; requestAnimationFrame(frame); if(now-last<33) return; last=now; if(!P) return;
-  const t=(now-t0)/1000, d=img.data; d.fill(0); const n=P.length/8, TAU=Math.PI*2, big=Math.max(2,Math.round(sc*2.6));
-  for(let i=0;i<n;i++){ const o=i*8, code=P[o+5], sp=Math.floor(code/100), ci=Math.floor(code/10)%10, bg=code%10, wb=P[o+7], wph=wb%1, ba=Math.floor(wb)/100;
-   const k=((t/4)*sp+P[o+4])%1, vx=P[o+2], vy=P[o+3];
-   const x=P[o]+vx*k+Math.sin(TAU*(2*k+wph))*P[o+6], y=P[o+1]+vy*k;
-   const Lk=Math.sqrt(vx*vx+vy*vy)*k; let a=ba*Math.pow(Math.sin(Math.PI*k),.8)*Math.min(1,Math.max(.15,1-Lk/320)); if(a<.02) continue;
-   const r=Math.hypot((x-CX)/(BW*.22),(y-CY)/(BH*.24)), w=Math.min(1,Math.max(0,1.2-r)), c0=cool[ci], c1=hot[ci];
-   const cr=c0[0]+(c1[0]-c0[0])*w, cg=c0[1]+(c1[1]-c0[1])*w, cb=c0[2]+(c1[2]-c0[2])*w;
-   const px=(x*sc)|0, py=(y*sc)|0, s=bg?big:1;
-   for(let yy=py;yy<py+s;yy++){ if(yy<0||yy>=H) continue; for(let xx=px;xx<px+s;xx++){ if(xx<0||xx>=W) continue; const j=(yy*W+xx)*4, a0=d[j+3]/255, oa=a+a0*(1-a);
-     d[j]=(cr*a+d[j]*a0*(1-a))/oa; d[j+1]=(cg*a+d[j+1]*a0*(1-a))/oa; d[j+2]=(cb*a+d[j+2]*a0*(1-a))/oa; d[j+3]=oa*255; } } }
-  ctx.putImageData(img,0,0); }
- fetch('img/heat_particles.bin').then(r=>r.arrayBuffer()).then(b=>{ P=new Float32Array(b); });
- size(); addEventListener('resize',()=>{ size(); });
- new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!run){ run=true; requestAnimationFrame(frame); } else if(!e.isIntersecting) run=false; }),{threshold:0}).observe(sec);
+
+// 人体热量颗粒：从身体轮廓向上飘散
+(()=>{const cv=document.getElementById('bodycv'); if(!cv) return; const ctx=cv.getContext('2d');
+ const SP=[[500, 14513], [577, 14188], [582, 14707], [581, 14620], [612, 14129], [618, 14169], [470, 14527], [489, 14474], [615, 14339], [386, 14273], [544, 14337], [595, 14544], [480, 14231], [526, 14388], [603, 14253], [435, 14102], [479, 14317], [503, 14188], [520, 13990], [576, 14705], [524, 14420], [577, 14627], [427, 14095], [484, 14699], [497, 14191], [511, 13957], [614, 14375], [524, 14389], [608, 14055], [468, 14308], [553, 14377], [478, 14178], [438, 14093], [377, 14365], [504, 13959], [597, 14259], [488, 14490], [543, 14020], [559, 14571], [516, 14522], [515, 13937], [463, 14295], [602, 14514], [608, 14427], [547, 14362], [502, 14055], [506, 14531], [579, 14631], [570, 14722], [443, 14064], [611, 14302], [500, 14454], [412, 14218], [598, 14182], [410, 14258], [578, 14680], [620, 14363], [516, 13948], [360, 14379], [587, 14254], [634, 14087], [583, 14243], [613, 14323], [546, 14372], [590, 14523], [611, 14062], [553, 14419], [551, 14327], [562, 14359], [536, 14332], [394, 14334], [361, 14334], [522, 14473], [399, 14267], [585, 14183], [466, 14313], [528, 13983], [466, 14349], [582, 14043], [599, 14240], [471, 14543], [565, 13999], [601, 14420], [508, 14444], [374, 14368], [506, 14616], [564, 14584], [561, 14550], [493, 14572], [525, 14031], [506, 14578], [626, 14062], [642, 14114], [473, 14526], [641, 14216], [547, 14005], [669, 14226], [487, 14536], [535, 14373], [574, 14691], [517, 14564], [504, 14684], [446, 14084], [525, 14467], [527, 14556], [698, 14293], [583, 14516], [489, 14650], [575, 14579], [591, 14260], [382, 14291], [567, 14394], [479, 14138], [588, 14641], [596, 14419], [381, 14323], [466, 14140], [487, 14531], [586, 14622], [434, 14116], [680, 14316], [701, 14313], [581, 14059], [415, 14243], [602, 14045], [513, 13983], [595, 14261], [588, 14210], [659, 14237], [445, 14107], [567, 13946], [575, 13964], [388, 14326], [554, 14433], [539, 13917], [474, 14573], [629, 14168], [672, 14283], [499, 14450], [513, 14421], [590, 14487], [497, 14231], [568, 14356], [687, 14303], [358, 14319], [555, 13989], [427, 14093], [361, 14379], [600, 14529], [613, 14380], [652, 14214], [371, 14379], [670, 14251], [525, 14383], [650, 14235], [560, 14005], [553, 13905], [587, 14625], [549, 14424], [501, 14197], [598, 14163], [655, 14189], [425, 14147], [512, 14466], [561, 14704], [677, 14219], [506, 14581], [686, 14266], [574, 14635], [567, 14589], [643, 14174], [567, 14605], [445, 14110], [513, 14690], [533, 13989], [481, 14401], [413, 14194], [475, 14379], [432, 14187], [656, 14171], [722, 14351], [488, 14245], [476, 14411], [601, 14428], [472, 14375], [465, 14349], [466, 14280], [477, 14183], [467, 14416], [490, 14507], [597, 14604], [578, 14524], [513, 14014], [628, 14183], [587, 14212], [495, 14689], [399, 14219], [473, 14430], [578, 14043], [461, 14321], [561, 14025], [513, 14589], [692, 14349], [478, 14592], [503, 14499], [504, 14529], [507, 14549], [573, 13910], [602, 14268], [735, 14334], [600, 14510], [684, 14332], [538, 13907], [471, 14544], [571, 14039], [432, 14230], [391, 14346], [662, 14238], [536, 13907], [653, 14090], [595, 14604], [485, 14561], [491, 14709], [495, 13964], [638, 14155], [709, 14358], [519, 13965], [598, 14476], [672, 14214], [471, 14315], [598, 14433], [583, 13968], [563, 14043], [472, 14291], [557, 14681], [580, 14218], [518, 13957], [667, 14276], [406, 14268], [420, 14220], [495, 14623], [566, 14379], [545, 14353], [548, 13998], [577, 14043], [448, 14091], [583, 13960], [479, 14593], [662, 14223], [564, 14560], [483, 14448], [597, 14588], [480, 14447], [377, 14348], [502, 14495], [527, 14470], [457, 14136], [564, 14047], [594, 14373], [484, 14719], [576, 14678], [554, 14424], [364, 14329], [577, 14518], [547, 14365], [597, 14570], [363, 14343], [565, 14336], [570, 14572], [561, 14387], [497, 13946], [380, 14314], [496, 14695], [698, 14362], [554, 14334], [439, 14225], [579, 13927], [512, 14546], [709, 14306], [487, 14152], [573, 13959], [592, 14159], [493, 14667], [436, 14187], [464, 14125], [452, 14156], [552, 14439], [562, 14690], [569, 14035], [557, 14357], [470, 14070], [587, 14471], [497, 14500], [450, 14151], [585, 14217], [690, 14292], [489, 14678], [573, 13929], [666, 14249], [598, 14270], [588, 14144], [415, 14208], [524, 14335], [493, 14582], [514, 14701], [524, 14543], [562, 14677], [601, 14126], [588, 14469], [615, 14075], [474, 14377], [567, 14529], [379, 14319], [672, 14254], [527, 14546], [676, 14215], [473, 14364], [472, 14288], [637, 14063], [577, 14062], [434, 14158], [510, 13989], [494, 14487], [601, 14284], [662, 14261], [619, 14335], [431, 14157], [442, 14211], [571, 14562], [498, 13929], [596, 14161], [479, 14588], [513, 14044], [407, 14202], [697, 14332], [526, 14428], [559, 14616], [602, 14513], [558, 13896], [437, 14095], [571, 14590], [659, 14171], [593, 14534], [556, 14447], [627, 14141], [513, 14521], [673, 14277], [356, 14343], [480, 14556], [563, 13902], [440, 14170], [472, 14068], [586, 14472], [618, 14322], [487, 14389], [633, 14101], [724, 14363], [564, 14587], [495, 14552], [644, 14219], [605, 14516], [500, 13928], [491, 14486], [508, 14711], [572, 13976], [562, 14000], [487, 14169], [641, 14173], [517, 13924], [556, 14551], [519, 14040], [556, 13966], [649, 14116], [500, 14483], [611, 14418], [513, 14569], [502, 13962], [645, 14138], [382, 14311], [588, 14695], [441, 14159], [581, 14642], [649, 14242], [477, 14396], [720, 14362], [529, 14021], [645, 14132], [658, 14247], [589, 14422], [704, 14348], [492, 14447], [569, 14429], [519, 14444], [605, 14166], [388, 14269], [545, 14357], [512, 14564], [678, 14259], [589, 14485], [664, 14213], [428, 14085], [599, 14416], [482, 14402], [507, 14468], [551, 14448], [459, 14065], [542, 14324], [590, 14606], [472, 14439], [399, 14224], [591, 14563], [490, 14578], [515, 14377], [466, 14389], [513, 14682], [523, 13990], [492, 14065], [470, 14394], [589, 14574], [625, 14165], [595, 14580], [713, 14357], [485, 14722], [577, 14643], [417, 14169], [432, 14148], [524, 13922], [510, 14050], [395, 14293], [498, 14038], [502, 14458], [562, 14361], [506, 13943], [509, 14483], [466, 14390], [581, 13958], [597, 14608], [580, 14586], [593, 14556], [476, 14590], [537, 14329], [570, 14612], [561, 14549], [517, 13954], [572, 14658], [515, 14341], [559, 14032], [573, 14622], [461, 14307], [631, 14171], [491, 14687], [506, 13918], [460, 14313], [565, 13979], [523, 13927], [403, 14219], [581, 14606], [555, 14433], [598, 14160], [590, 14701], [483, 14410], [487, 14632], [367, 14372], [504, 14199], [634, 14065], [598, 14356], [436, 14104], [568, 14587], [557, 13984], [437, 14162], [554, 14021], [669, 14266], [495, 14162], [585, 14438], [474, 14713], [579, 14215], [495, 14256], [471, 14388], [474, 14241], [591, 14186], [504, 13920], [518, 14403], [652, 14140], [567, 14484], [647, 14162], [513, 14367], [583, 14673], [529, 14004], [495, 14609], [440, 14192], [579, 14675], [444, 14098], [464, 14367], [659, 14141], [614, 14064], [439, 14198], [588, 14212], [617, 14053], [495, 14554], [485, 14158], [483, 14181], [551, 13987], [491, 14499], [595, 14710], [518, 13923], [686, 14277], [674, 14211], [577, 14216], [464, 14715], [379, 14332], [404, 14280], [590, 14688], [713, 14321], [576, 14491], [701, 14305], [581, 14243], [593, 14420], [417, 14269], [488, 14595], [360, 14380], [586, 14547], [571, 14028], [502, 14650], [515, 14606], [527, 14421], [564, 13995], [361, 14320], [480, 14133], [585, 14050], [666, 14239], [659, 14182], [623, 14160], [381, 14340], [639, 14199], [512, 14634], [414, 14202], [518, 13941], [476, 14539], [620, 14160], [577, 14636], [568, 14455], [661, 14254], [578, 14675], [590, 14458], [612, 14280], [558, 13977], [427, 14113], [503, 14631], [484, 14482], [517, 14652], [579, 14628], [557, 14349], [483, 14154], [366, 14346], [601, 14362], [508, 14552], [646, 14221], [522, 13923], [561, 14685], [565, 14648], [521, 14498], [581, 14608], [576, 14580], [446, 14165], [494, 14248], [473, 14345], [436, 14220], [478, 14576], [380, 14373], [622, 14154], [611, 14303], [583, 14494], [498, 14229], [446, 14111], [596, 14430], [597, 14561], [591, 14709], [479, 14574], [509, 14608], [652, 14218], [490, 14264], [495, 14572], [456, 14139], [429, 14204], [441, 14083], [470, 14376], [430, 14147], [598, 14146], [575, 14544], [424, 14104], [530, 14450], [523, 14014], [569, 14388], [645, 14105], [593, 14451], [517, 14028], [569, 13927], [722, 14327], [613, 14369], [477, 14569], [525, 14017], [714, 14340], [502, 14191], [604, 14364], [559, 14385], [352, 14331], [562, 14482], [701, 14334], [385, 14358], [656, 14167], [639, 14217], [589, 14628], [579, 14600], [597, 14242], [556, 13919], [594, 14208], [588, 14599], [384, 14303], [488, 14588], [408, 14250], [613, 14072], [526, 14000], [370, 14366], [352, 14361], [654, 14201], [401, 14272], [605, 14574], [414, 14278], [506, 14633], [694, 14286], [567, 14440], [532, 14003], [507, 14565], [649, 14228], [580, 14493], [642, 14131], [523, 14030], [490, 14684], [579, 14629], [587, 14614], [702, 14352], [681, 14231], [645, 14180], [609, 14394], [542, 13900], [525, 14533], [477, 14434], [576, 14469], [480, 14473], [548, 13982], [633, 14128], [567, 14494], [555, 14421], [527, 13995], [684, 14257], [451, 14157], [658, 14262], [687, 14274], [516, 13904], [470, 14354], [660, 14171], [496, 14211], [678, 14278], [430, 14129], [559, 14554], [512, 14677], [600, 14259], [478, 14270], [497, 14509], [492, 14614], [392, 14281], [590, 14613], [390, 14246], [635, 14119], [429, 14189], [474, 14577], [652, 14090], [431, 14155], [693, 14300], [482, 14502], [471, 14270], [462, 14380], [678, 14283], [659, 14209], [468, 14394], [592, 14444], [394, 14282], [597, 14569], [688, 14238], [654, 14146], [522, 14352], [600, 14239], [564, 14409], [631, 14104], [361, 14372], [448, 14199], [548, 13993], [669, 14194], [518, 14542], [473, 14340], [694, 14355], [559, 14040], [591, 14594], [520, 14458], [507, 14537], [525, 14485], [441, 14122], [472, 14712], [417, 14194], [488, 14430], [369, 14320], [549, 14383], [486, 14436], [586, 14591], [550, 14428], [607, 14262], [499, 13941], [669, 14222], [532, 14376], [562, 13914], [715, 14365], [513, 14562], [508, 14504], [464, 14306], [379, 14342], [569, 14690], [735, 14330], [534, 13993], [422, 14209], [575, 14561], [609, 14375], [566, 14529], [558, 14657], [566, 13971], [561, 14507], [472, 14267], [573, 13980], [558, 14564], [524, 14358], [465, 14284], [484, 14391], [416, 14261], [494, 14556], [372, 14370], [441, 14156], [523, 14398], [574, 14535], [416, 14190], [599, 14365], [563, 14440], [559, 14659], [486, 14699], [528, 14366], [709, 14339], [516, 14607], [397, 14241], [613, 14143], [372, 14362], [690, 14287], [390, 14286], [591, 14505], [473, 14530], [375, 14367], [588, 14237], [560, 13912], [516, 14031], [434, 14186], [633, 14116], [520, 14527], [574, 14055], [495, 14570], [597, 14390], [630, 14146], [699, 14358], [417, 14240], [470, 14285], [676, 14214], [665, 14200], [501, 14517], [567, 14616], [561, 14403], [562, 14587], [573, 14483], [471, 14353], [543, 14350], [568, 14409], [509, 14417], [597, 14701], [509, 14707], [461, 14055], [488, 14689], [468, 14064], [409, 14209], [509, 14486], [677, 14248], [386, 14344], [390, 14289], [645, 14216], [582, 14452], [498, 14721], [597, 14702], [499, 13957], [510, 14555], [597, 14468], [488, 14539], [565, 14675], [588, 14242], [636, 14116], [465, 14387], [567, 14429], [478, 14152], [509, 14536], [612, 14390], [591, 14480], [524, 14025], [604, 14559], [500, 13964], [617, 14361], [570, 14417], [604, 14393], [505, 14550], [533, 14332], [599, 14143], [591, 14054], [520, 14690], [525, 14542], [559, 14371], [435, 14191], [574, 14594], [507, 14629], [491, 14467], [521, 14004], [556, 14037], [481, 14718], [567, 14375], [614, 14719], [637, 14123], [554, 14391], [594, 14257], [517, 14646], [599, 14720], [513, 14699], [370, 14328], [567, 14470], [690, 14306], [610, 14291], [574, 14571], [614, 14360], [609, 14330], [489, 14431], [437, 14233], [413, 14213], [527, 14326], [591, 14688], [607, 14276], [598, 14266], [665, 14262], [441, 14197], [488, 14545], [516, 14683], [537, 13916], [650, 14105], [486, 14527], [557, 13993], [500, 14618], [498, 14459], [479, 14433], [571, 13986], [450, 14188], [605, 14376], [404, 14219], [577, 14647], [580, 14636], [631, 14068], [648, 14231], [377, 14311], [503, 14459], [489, 14521], [568, 14482], [573, 14567], [479, 14577], [594, 14613], [525, 14381], [435, 14235], [521, 13985], [397, 14316], [407, 14229], [490, 14173], [432, 14090], [417, 14199], [429, 14143], [586, 14171], [585, 14549], [585, 14714], [614, 14345], [593, 14444], [684, 14290], [495, 14509], [445, 14146], [715, 14311]], Y0=13560, HH=1300; let W=0,Hc=0,sc=1,run=false,last=0; const N=420, ps=[];
+ function size(){ const dpr=Math.min(devicePixelRatio||1,2); W=Math.round(cv.clientWidth*dpr); sc=W/1080; Hc=Math.round(HH*sc); cv.width=W; cv.height=Hc; }
+ function spawn(p,t){ const s=SP[(Math.random()*SP.length)|0]; p.x=s[0]; p.y=s[1]-Y0; p.t0=t-Math.random()*(p.life||0); p.life=2.8+Math.random()*3.2;
+   p.vy=60+Math.random()*150; p.amp=4+Math.random()*14; p.ph=Math.random()*6.28; p.r=1.2+Math.random()*2.6; p.hot=Math.random(); }
+ for(let i=0;i<N;i++){ const p={}; spawn(p,0); p.t0=-Math.random()*p.life; ps.push(p); }
+ function frame(now){ if(!run) return; requestAnimationFrame(frame); if(now-last<33) return; last=now; const t=now/1000;
+   ctx.clearRect(0,0,W,Hc);
+   for(const p of ps){ let k=(t-p.t0)/p.life; if(k>=1||k<0){ spawn(p,t); p.t0=t; k=0; }
+     const x=p.x+Math.sin(p.ph+k*5)*p.amp*k, y=p.y-p.vy*k, a=Math.sin(Math.PI*k)*.55;
+     const c=p.hot>.6?'232,120,80':(p.hot>.25?'240,150,110':'250,190,150');
+     ctx.fillStyle=`rgba(${c},${a.toFixed(3)})`; ctx.beginPath(); ctx.arc(x*sc,y*sc,p.r*sc*(1-k*.4),0,6.283); ctx.fill(); } }
+ size(); addEventListener('resize',size);
+ new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!run){ run=true; requestAnimationFrame(frame);} else if(!e.isIntersecting) run=false; }),{threshold:0}).observe(cv);
 })();
+
+// 桌面侧栏高亮
 (()=>{const links=[...document.querySelectorAll('nav a')];
  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); }),{rootMargin:'-45% 0px -50% 0px'});
- document.querySelectorAll('section').forEach(s=>io.observe(s));
+ links.forEach(a=>{ const el=document.querySelector(a.getAttribute('href')); if(el) io.observe(el); });
 })();
 </script>
 </body></html>
