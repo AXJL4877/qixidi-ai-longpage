@@ -16,7 +16,7 @@ button{font:inherit;color:inherit}
 .orig{overflow:hidden}
 .orig .tile{position:absolute;left:0;width:100%;display:block}
 .orig .t{position:absolute;margin:0;white-space:pre-wrap;z-index:2;font-feature-settings:"palt" 0}
-.orig .cave{position:absolute;left:0;width:100%;display:block;z-index:1}
+.orig .cave{position:absolute;left:0;width:100%;display:block;z-index:1;object-fit:cover;background:#f4f4f4}
 #bodycv{position:absolute;left:0;width:100%;z-index:1;pointer-events:none}
 
 /* 开头 */
@@ -224,11 +224,11 @@ nav a.on{background:rgba(255,255,255,.6);color:#3d2c18}
   background:rgba(255,255,255,.5);border:1.5px solid rgba(255,255,255,.75);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 calc(16*var(--u)) calc(40*var(--u)) rgba(20,20,30,.12)}
 .hc p{display:flex;align-items:center;gap:calc(12*var(--u));font-size:calc(28*var(--u));font-weight:500;letter-spacing:.12em;color:#2b2b30;white-space:nowrap}
 .hc i{width:calc(14*var(--u));height:calc(14*var(--u));border-radius:50%;flex:none}
-.hc i.lime{background:#b4ee55;box-shadow:0 0 8px #b4ee55}.hc i.teal{background:#4e9592;box-shadow:0 0 8px #4e9592}.hc i.violet{background:#5a2a9a;box-shadow:0 0 8px #7a4ad0}
+.hc i.orange{background:#ff8a3c;box-shadow:0 0 8px #ff8a3c}.hc i.blue{background:#3068bc;box-shadow:0 0 8px #3068bc}.hc i.violet{background:#5a2a9a;box-shadow:0 0 8px #7a4ad0}
 .hc b{display:block;margin-top:calc(6*var(--u));font-size:calc(88*var(--u));font-weight:700;line-height:1.05;color:#1b1b1f}
 .hc small{font-size:calc(44*var(--u));margin-left:calc(4*var(--u))}
 
-.orig{height:calc(17049*var(--u))}
+.orig{height:calc(17522*var(--u))}
 .p3{background:linear-gradient(180deg,rgb(244, 244, 244) 0,#fbf4e7 calc(700*var(--u)),#fbf4e7 100%)}
 </style></head><body>
 <nav><h1>栖息地 AI 超恒<br>长图 · 审阅</h1><a href="#s01">开头 · 暖气病</a><a href="#orig">五恒 / AI 超恒 / 风和水</a><a href="#p3">PART 03 · 六种体验</a><a href="#x1">01 恒温</a><a href="#x2">02 恒湿</a><a href="#x3">03 恒氧</a><a href="#x4">04 恒洁</a><a href="#x5">05 恒静</a><a href="#x6">06 能耗 · 四季</a><a href="#p4">PART 04</a><a href="#p5">PART 05</a><a href="#end">结尾</a></nav>
@@ -274,9 +274,9 @@ nav a.on{background:rgba(255,255,255,.6);color:#3d2c18}
   <img class="thb" src="img/thermal_b.webp" alt="" style="top:calc(666*var(--u));height:calc(813*var(--u))">
   <div class="grain"></div>
   <svg viewBox="0 0 1080 1956" preserveAspectRatio="none"><polyline points="600,991 710.0,991 800,946"/><rect x="594" y="985" width="12" height="12"/><polyline points="470,1126 382.0,1126 310,1191"/><rect x="464" y="1120" width="12" height="12"/><polyline points="612,1346 693.4,1346 760,1536"/><rect x="606" y="1340" width="12" height="12"/></svg>
-</div><div class="hc" style="left:calc(760*var(--u));top:calc(13760*var(--u))"><p><i class="lime"></i>辐射散热</p><b>48<small>%</small></b></div><div class="hc" style="left:calc(40*var(--u));top:calc(14090*var(--u))"><p><i class="teal"></i>对流散热</p><b>27<small>%</small></b></div><div class="hc" style="left:calc(720*var(--u));top:calc(14520*var(--u))"><p><i class="violet"></i>呼吸与皮肤蒸发</p><b>28<small>%</small></b></div>
+</div><div class="hc" style="left:calc(760*var(--u));top:calc(13760*var(--u))"><p><i class="orange"></i>辐射散热</p><b>48<small>%</small></b></div><div class="hc" style="left:calc(40*var(--u));top:calc(14090*var(--u))"><p><i class="blue"></i>对流散热</p><b>27<small>%</small></b></div><div class="hc" style="left:calc(720*var(--u));top:calc(14520*var(--u))"><p><i class="violet"></i>呼吸与皮肤蒸发</p><b>28<small>%</small></b></div>
 <canvas id="bodycv" style="top:calc(13360*var(--u));height:calc(1500*var(--u))"></canvas>
-<img class="cave" src="img/cave.webp" style="top:calc(16442*var(--u))" alt="AI超恒气候系统拆解" loading="lazy">
+<video class="cave" id="cave" src="img/cave.mp4" poster="img/cave_poster.jpg" style="top:calc(16442*var(--u));height:calc(1080*var(--u))" muted autoplay loop playsinline webkit-playsinline x5-playsinline preload="auto"></video>
 </section><section class="part p3" id="p3">
   <h2>六种超越传统五恒的体验<br>在家里怎么感受到？</h2>
   <p class="intro">栖息地 AI 超恒气候系统不仅在参数上超越传统五恒，更带来前所未有的舒适体验。</p>
@@ -412,7 +412,7 @@ document.querySelectorAll('.ix').forEach(ix=>{
    ctx.clearRect(0,0,W,Hc);
    for(const p of ps){ let k=(t-p.t0)/p.life; if(k>=1||k<0){ spawn(p,t); p.t0=t; k=0; }
      const x=p.x+Math.sin(p.ph+k*5)*p.amp*k, y=p.y-p.vy*k, a=Math.sin(Math.PI*k)*.7;
-     const c=p.hot>.6?'190,246,96':(p.hot>.25?'110,190,180':'236,246,240');
+     const c=p.hot>.55?'255,150,70':(p.hot>.25?'90,140,220':'255,214,150');
      ctx.fillStyle=`rgba(${c},${a.toFixed(3)})`; ctx.beginPath(); ctx.arc(x*sc,y*sc,p.r*sc*(1-k*.4),0,6.283); ctx.fill(); } }
  size(); addEventListener('resize',size);
  new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!run){ run=true; requestAnimationFrame(frame);} else if(!e.isIntersecting) run=false; }),{threshold:0}).observe(cv);
@@ -422,6 +422,16 @@ document.querySelectorAll('.ix').forEach(ix=>{
 (()=>{const links=[...document.querySelectorAll('nav a')];
  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)); }),{rootMargin:'-45% 0px -50% 0px'});
  links.forEach(a=>{ const el=document.querySelector(a.getAttribute('href')); if(el) io.observe(el); });
+})();
+
+// 玻璃房动图：视频优先；微信里用 WeixinJSBridge 触发；播不了就换成动画 WebP
+(()=>{const v=document.getElementById('cave'); if(!v) return; let ok=false;
+ const play=()=>{ const p=v.play(); if(p&&p.then) p.then(()=>{ok=true;}).catch(()=>{}); };
+ v.addEventListener('playing',()=>{ok=true;});
+ document.addEventListener('WeixinJSBridgeReady',play,false); if(window.WeixinJSBridge) play();
+ const swap=()=>{ if(ok||!v.isConnected) return; const im=new Image(); im.src='img/cave.webp'; im.className='cave'; im.alt='AI超恒气候系统拆解'; im.style.cssText=v.style.cssText; v.replaceWith(im); };
+ new IntersectionObserver((es,io)=>es.forEach(e=>{ if(e.isIntersecting){ play(); setTimeout(swap,2500); io.disconnect(); } }),{threshold:.2}).observe(v);
+ document.addEventListener('touchstart',play,{once:true,passive:true});
 })();
 </script>
 </body></html>
